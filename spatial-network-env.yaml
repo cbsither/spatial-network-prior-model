@@ -1,0 +1,38 @@
+name: spatial-network-env
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Core interpreter + tooling
+  - python=3.12
+  - pip
+  - jupyterlab
+  - ipykernel
+
+  # Numeric / data handling
+  - numpy
+  - pandas
+
+  # Scientific computing / statistics
+  - scipy
+  - matplotlib
+  - statsmodels
+
+  # Spatial data
+  - geopandas
+  - shapely
+
+  # Network analysis
+  - networkx
+
+  # Install the rest via pip
+  - pip:
+      # Generalized Additive Models
+      - pygam
+
+      # Data validation / settings management
+      - pydantic>=2.0.0
+
+      # Configuration
+      - pyyaml
