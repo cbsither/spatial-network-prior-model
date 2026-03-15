@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatial-network-prior"
+dynamic = ["version"]
+description = "Spatial network priors for Bayesian mosquito species identification"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pydantic>=2.0",
+    "pyarrow>=12.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "geopandas>=0.14",
+    "networkx>=3.0",
+    "pygam>=0.9",
+    "scipy>=1.11",
+    "shapely>=2.0",
+    "matplotlib>=3.7",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "spatial_network_prior._version.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
