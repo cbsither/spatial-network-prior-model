@@ -3,36 +3,46 @@ channels:
   - conda-forge
   - defaults
 
+# Versions are those used to produce the results in writing/sections/RESULTS.md.
 dependencies:
   # Core interpreter + tooling
-  - python=3.12
+  - python=3.13
   - pip
   - jupyterlab
-  - ipykernel
+  - ipykernel=7.1
+  - nbconvert=7.17
 
   # Numeric / data handling
-  - numpy
-  - pandas
+  - numpy=2.2.6
+  - pandas=3.0.1
+  - pyarrow=23.0.1
 
   # Scientific computing / statistics
-  - scipy
-  - matplotlib
-  - statsmodels
+  - scipy=1.16.1
+  - matplotlib=3.10.5
+  - statsmodels=0.14.5
 
   # Spatial data
-  - geopandas
-  - shapely
+  - geopandas=1.1.1
+  - shapely=2.1.2
 
   # Network analysis
-  - networkx
+  - networkx=3.5
+
+  # Testing
+  - pytest=8.3
 
   # Install the rest via pip
   - pip:
       # Generalized Additive Models
-      - pygam
+      # (0.11.0 reports invalid Gaussian log-likelihoods; information criteria are computed directly)
+      - pygam==0.11.0
 
       # Data validation / settings management
-      - pydantic>=2.0.0
+      - pydantic==2.11.1
 
       # Configuration
       - pyyaml
+
+      # This repository's package, in editable mode
+      - -e .

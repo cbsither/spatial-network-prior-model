@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64", "setuptools-scm>=8"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -25,9 +25,15 @@ train = [
     "shapely>=2.0",
     "matplotlib>=3.7",
 ]
+test = [
+    "pytest>=8",
+]
 
 [tool.setuptools.dynamic]
 version = {attr = "spatial_network_prior._version.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
