@@ -1,4 +1,9 @@
-"""Heavy training pipeline — rebuilds the GAM model from raw data."""
+"""Heavy training pipeline: raw data -> model state -> fitted prior -> cache.
+
+The analysis notebooks call the same functions in the same order.  As a
+result, ``SpatialPriorTrainer().run()`` reproduces the state the notebooks
+pickle, and the cache it exports matches the one the notebooks export.
+"""
 
 from __future__ import annotations
 
@@ -6,58 +11,55 @@ import pickle
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 
 from .similarity import ModelState
 
+DEFAULT_SPECIES_CSV = "data/raw/mosq-spp/species_list.csv"
+DEFAULT_SHAPEFILE = "data/raw/geographic-data/ne_10m_admin_0_countries/ne_10m_admin_0_countries.shp"
+
 
 class SpatialPriorTrainer:
-    """End-to-end pipeline: raw data -> fitted GAM -> Dirichlet cache.
+    """End-to-end pipeline.
 
-    Heavy dependencies (geopandas, networkx, pygam, scipy) are imported
-    lazily so that ``pip install spatial-network-prior`` (without
-    ``[train]``) never pulls them in.
+    Heavy dependencies (geopandas, networkx, pygam) are imported lazily, so the
+    lightweight install never needs them.
 
     Typical workflow
     ----------------
     >>> trainer = SpatialPriorTrainer(config)
-    >>> trainer.run()                     # fit everything from raw data
-    >>> trainer.export_cache("cache/v1")  # write Parquet + index.json
+    >>> trainer.run()                       # state + held-out fit of lam/gamma
+    >>> trainer.export_cache("cache/v2")
     >>> trainer.export_pickle("models/spatial_network_models.pkl")
 
-    Or, migrate from an existing pickle:
+    Or start from the pickle written by ``notebooks/country-species-analysis.ipynb``:
 
     >>> trainer = SpatialPriorTrainer.from_pickle("models/spatial_network_models.pkl")
-    >>> trainer.export_cache("cache/v1")
+    >>> trainer.fit_prior()
+    >>> trainer.export_cache("cache/v2")
     """
 
     def __init__(self, config=None):
         from .schemas import TrainingConfig
 
-        self.config = config or TrainingConfig(
-            species_csv="data/raw/mosq-spp/species_list.csv",
-            shapefile="data/raw/geographic-data/ne_10m_admin_0_countries/ne_10m_admin_0_countries.shp",
-        )
+        self.config = config or TrainingConfig(species_csv=DEFAULT_SPECIES_CSV, shapefile=DEFAULT_SHAPEFILE)
         self.state: ModelState | None = None
-        self._gam_r_squared: float | None = None
+        self.n_splines: int | None = None
+        self.gam_r_squared: float | None = None
+        self.spline_table = None
+        self.cv_result = None
+        self.cv_summary = None
+        self.shape_fits: dict | None = None
+        self.prior_params: dict | None = None
+        self.selection: dict | None = None
 
-    # ------------------------------------------------------------------
-    # Constructors
     # ------------------------------------------------------------------
     @classmethod
-    def from_pickle(cls, path: str | Path) -> "SpatialPriorTrainer":
-        """Load a legacy pickle exported by the analysis notebooks.
-
-        The pickle must contain keys:
-        ``species_df``, ``country_names``, ``adj_matrix``,
-        ``geo_dist_matrix``, ``network_dist_matrix``, ``jaccard_matrix``,
-        ``gam_model``.
-        """
-        path = Path(path)
+    def from_pickle(cls, path: str | Path, config=None) -> "SpatialPriorTrainer":
+        """Load a state pickled by the analysis notebook or :meth:`export_pickle`."""
         with open(path, "rb") as f:
             data = pickle.load(f)
-
-        state = ModelState(
+        trainer = cls(config)
+        trainer.state = ModelState(
             species_df=data["species_df"],
             country_names=list(data["country_names"]),
             adj_matrix=data["adj_matrix"],
@@ -65,210 +67,142 @@ class SpatialPriorTrainer:
             network_dist_matrix=data["network_dist_matrix"],
             jaccard_matrix=data["jaccard_matrix"],
             gam_model=data["gam_model"],
+            network_gam_model=data.get("network_gam_model"),
         )
-
-        trainer = cls.__new__(cls)
-        trainer.config = None
-        trainer.state = state
-
-        # Extract R² if available
         gam_results = data.get("gam_results", {})
-        trainer._gam_r_squared = gam_results.get("r_squared")
-
+        trainer.gam_r_squared = gam_results.get("r_squared")
+        trainer.n_splines = gam_results.get("n_splines") or int(trainer.state.gam_model.terms[0].n_splines)
         return trainer
 
     # ------------------------------------------------------------------
-    # Full training pipeline
-    # ------------------------------------------------------------------
-    def run(self) -> ModelState:
-        """Execute the full pipeline from raw data.
-
-        1. Load & harmonise species data
-        2. Load shapefile & build geographic networks
-        3. Filter matrices to countries with species data
-        4. Compute Jaccard similarity
-        5. Fit GAM (10 splines)
-
-        Returns
-        -------
-        ModelState
-        """
-        import geopandas as gpd
-
+    def build_state(self) -> ModelState:
+        """Harmonise species data, build geography, compute Jaccard, fit GAMs."""
         from .harmonize import load_and_harmonize_species_data
-        from .network import (
-            build_adjacency_network,
-            build_network_distance_matrix,
-            haversine_distance,
-        )
-        from .similarity import jaccard_similarity_matrix
+        from .network import build_geographic_matrices, load_geographic_units
+        from .similarity import (fit_network_gam, gam_r_squared, jaccard_similarity_matrix, pair_index,
+                                 select_gam_splines, fit_distance_gam)
 
         cfg = self.config
+        units = load_geographic_units(cfg.shapefile, cfg.name_col, split_overseas=cfg.split_overseas_departments)
+        geo = build_geographic_matrices(units, cfg.name_col)
+        species_df, _ = load_and_harmonize_species_data(cfg.species_csv, geo["names"])
 
-        # --- Step 1: species data ---
-        species_df, shapefile_countries = load_and_harmonize_species_data(
-            cfg.species_csv, cfg.shapefile, name_col=cfg.name_col
-        )
-        species_country_set = set(species_df.columns)
+        keep = [i for i, c in enumerate(geo["names"]) if c in set(species_df.columns)]
+        names = [geo["names"][i] for i in keep]
+        ix = np.ix_(keep, keep)
+        adj, geo_dist, net_dist = geo["adjacency"][ix], geo["geo_dist"][ix], geo["network_dist"][ix]
+        species_df = species_df[names]
+        jaccard = jaccard_similarity_matrix(species_df)
 
-        # --- Step 2: geographic networks ---
-        gdf = gpd.read_file(cfg.shapefile)
-        G, adj_matrix_full = build_adjacency_network(gdf, name_col=cfg.name_col)
-        all_country_names = gdf[cfg.name_col].tolist()
-
-        # Haversine distance matrix
-        centroids = gdf.geometry.representative_point()
-        coords = np.column_stack([centroids.y, centroids.x])
-        n_full = len(all_country_names)
-        geo_dist_full = np.zeros((n_full, n_full))
-        for i in range(n_full):
-            for j in range(i + 1, n_full):
-                d = haversine_distance(
-                    coords[i, 0], coords[i, 1], coords[j, 0], coords[j, 1]
-                )
-                geo_dist_full[i, j] = d
-                geo_dist_full[j, i] = d
-
-        # Network distance matrix
-        net_dist_full = build_network_distance_matrix(G, all_country_names)
-
-        # --- Step 3: filter to species countries ---
-        keep_idx = [
-            i
-            for i, c in enumerate(all_country_names)
-            if c in species_country_set
-        ]
-        adj_matrix = adj_matrix_full[np.ix_(keep_idx, keep_idx)]
-        geo_dist_matrix = geo_dist_full[np.ix_(keep_idx, keep_idx)]
-        network_dist_matrix = net_dist_full[np.ix_(keep_idx, keep_idx)]
-        country_names = [all_country_names[i] for i in keep_idx]
-
-        # Align species_df columns to country_names order
-        species_df = species_df[country_names]
-
-        # --- Step 4: Jaccard similarity ---
-        jaccard_matrix = jaccard_similarity_matrix(species_df)
-
-        # --- Step 5: fit GAM ---
-        gam_model, r2 = self._fit_gam(
-            geo_dist_matrix, jaccard_matrix, n_splines=cfg.n_splines
-        )
-        self._gam_r_squared = r2
+        if cfg.n_splines is None:
+            self.n_splines, self.spline_table = select_gam_splines(geo_dist, jaccard, cfg.spline_candidates)
+        else:
+            self.n_splines = cfg.n_splines
+        gam = fit_distance_gam(geo_dist, jaccard, n_splines=self.n_splines)
+        i, j = pair_index(len(names))
+        self.gam_r_squared = gam_r_squared(gam, geo_dist[i, j].reshape(-1, 1), jaccard[i, j])
+        network_gam = fit_network_gam(geo_dist, net_dist, jaccard, n_splines=self.n_splines)
 
         self.state = ModelState(
             species_df=species_df,
-            country_names=country_names,
-            adj_matrix=adj_matrix,
-            geo_dist_matrix=geo_dist_matrix,
-            network_dist_matrix=network_dist_matrix,
-            jaccard_matrix=jaccard_matrix,
-            gam_model=gam_model,
+            country_names=names,
+            adj_matrix=adj,
+            geo_dist_matrix=geo_dist,
+            network_dist_matrix=net_dist,
+            jaccard_matrix=jaccard,
+            gam_model=gam,
+            network_gam_model=network_gam,
         )
         return self.state
 
-    # ------------------------------------------------------------------
-    # GAM fitting (best known config: 10 splines)
-    # ------------------------------------------------------------------
-    @staticmethod
-    def _fit_gam(
-        geo_dist_matrix: np.ndarray,
-        jaccard_matrix: np.ndarray,
-        n_splines: int = 10,
-    ) -> tuple:
-        """Fit a LinearGAM to the upper-triangle pairs.
+    def fit_prior(self, methods=None) -> dict:
+        """Choose the scoring method and estimate ``lam`` and ``gamma``.
 
-        Returns
-        -------
-        gam : LinearGAM
-            Fitted model.
-        r_squared : float
-            R² on training data (predictions clipped to [0, 1]).
+        Every method in *methods* (default :data:`.validation.DEFAULT_METHODS`)
+        is evaluated by K-fold held-out log score.  If ``config.prior_method``
+        is None, the method is chosen from ``config.prior_candidates`` by the
+        one-standard-error rule (:func:`.validation.select_one_se`).
+        Otherwise the configured method is used.  ``lam``/``gamma`` set in the
+        config take precedence over the fitted values.
         """
-        from pygam import LinearGAM, s
+        from .validation import (DEFAULT_METHODS, cross_validate, fit_shape, select_one_se, summarize,
+                                 validation_metadata)
 
-        n = geo_dist_matrix.shape[0]
-        triu = np.triu_indices(n, k=1)
-        X = geo_dist_matrix[triu].reshape(-1, 1)
-        y = jaccard_matrix[triu]
-
-        gam = LinearGAM(s(0, n_splines=n_splines))
-        gam = gam.gridsearch(X, y, progress=False)
-
-        y_pred = np.clip(gam.predict(X), 0, 1)
-        ss_res = np.sum((y - y_pred) ** 2)
-        ss_tot = np.sum((y - y.mean()) ** 2)
-        r2 = 1 - ss_res / ss_tot
-
-        return gam, r2
-
-    # ------------------------------------------------------------------
-    # Export helpers
-    # ------------------------------------------------------------------
-    def export_cache(
-        self,
-        output_dir: str | Path,
-        *,
-        version: str = "v1",
-        alpha_prior: float = 1.0,
-    ) -> Path:
-        """Generate the static Parquet + JSON lookup cache.
-
-        Parameters
-        ----------
-        output_dir : path-like
-            Target directory (created if needed).
-        version : str
-            Version label.
-        alpha_prior : float
-            Dirichlet base pseudocount.
-
-        Returns
-        -------
-        Path
-        """
         if self.state is None:
-            raise RuntimeError("No fitted state — call run() or from_pickle() first.")
+            raise RuntimeError("No state - call run(), build_state() or from_pickle() first.")
+        cfg = self.config
+        methods = DEFAULT_METHODS if methods is None else methods
+        by_name = {m.name: m for m in methods}
+        st = self.state
+        self.cv_result = cross_validate(
+            st.presence, st.geo_dist_matrix, st.network_dist_matrix, st.adj_matrix,
+            n_splines=self.n_splines, n_folds=cfg.n_folds, seed=cfg.seed, methods=methods,
+            min_weight=cfg.min_weight,
+        )
+        self.shape_fits = {m.name: fit_shape(self.cv_result, m.name) for m in methods}
+        self.cv_summary = summarize(self.cv_result, self.shape_fits)
+        if cfg.prior_method is None:
+            candidates = [c for c in cfg.prior_candidates if c in by_name]
+            self.selection = select_one_se(self.cv_result, self.shape_fits, candidates)
+            chosen = by_name[self.selection["chosen"]]
+        else:
+            if cfg.prior_method not in by_name:
+                raise ValueError(f"Unknown prior_method {cfg.prior_method!r}; expected one of {list(by_name)}")
+            self.selection = None
+            chosen = by_name[cfg.prior_method]
+        fit = self.shape_fits[chosen.name]
+        self.prior_params = {
+            "method": chosen.name,
+            "similarity_model": chosen.similarity,
+            "aggregation": chosen.aggregation,
+            "lam": cfg.lam if cfg.lam is not None else fit["lam"],
+            "gamma": cfg.gamma if cfg.gamma is not None else fit["gamma"],
+            "epsilon": cfg.epsilon,
+            "concentration": cfg.concentration,
+            "validation": validation_metadata(self.cv_result, self.cv_summary, chosen.name),
+        }
+        return self.prior_params
 
+    def run(self) -> ModelState:
+        """Full pipeline from raw data: :meth:`build_state` then :meth:`fit_prior`."""
+        self.build_state()
+        self.fit_prior()
+        return self.state
+
+    # ------------------------------------------------------------------
+    def export_cache(self, output_dir: str | Path, *, version: str = "v2") -> Path:
+        """Write the Parquet + JSON cache served by :class:`SpatialPriorLookup`."""
         from .cache import generate_lookup_cache
 
+        if self.state is None or self.prior_params is None:
+            raise RuntimeError("Call run(), or build_state()/from_pickle() followed by fit_prior(), first.")
+        pp = self.prior_params
         return generate_lookup_cache(
-            self.state,
-            output_dir,
-            alpha_prior=alpha_prior,
-            version=version,
-            gam_r_squared=self._gam_r_squared,
+            self.state, output_dir,
+            model=pp["similarity_model"], aggregation=pp["aggregation"],
+            lam=pp["lam"], gamma=pp["gamma"], epsilon=pp["epsilon"], concentration=pp["concentration"],
+            gam_n_splines=self.n_splines, gam_r_squared=self.gam_r_squared,
+            validation=pp["validation"], version=version, min_weight=self.config.min_weight,
         )
 
     def export_pickle(self, path: str | Path) -> Path:
-        """Save state to a pickle file (same format the notebooks use).
-
-        Parameters
-        ----------
-        path : path-like
-            Output pickle path.
-
-        Returns
-        -------
-        Path
-        """
+        """Pickle the model state (same keys as the analysis notebook writes)."""
         if self.state is None:
-            raise RuntimeError("No fitted state — call run() or from_pickle() first.")
-
+            raise RuntimeError("No state - call run() or build_state() first.")
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-
+        st = self.state
         data = {
-            "species_df": self.state.species_df,
-            "country_names": self.state.country_names,
-            "adj_matrix": self.state.adj_matrix,
-            "geo_dist_matrix": self.state.geo_dist_matrix,
-            "network_dist_matrix": self.state.network_dist_matrix,
-            "jaccard_matrix": self.state.jaccard_matrix,
-            "gam_model": self.state.gam_model,
-            "gam_results": {"r_squared": self._gam_r_squared},
+            "species_df": st.species_df,
+            "country_names": st.country_names,
+            "adj_matrix": st.adj_matrix,
+            "geo_dist_matrix": st.geo_dist_matrix,
+            "network_dist_matrix": st.network_dist_matrix,
+            "jaccard_matrix": st.jaccard_matrix,
+            "gam_model": st.gam_model,
+            "network_gam_model": st.network_gam_model,
+            "gam_results": {"r_squared": self.gam_r_squared, "n_splines": self.n_splines},
         }
-
         with open(path, "wb") as f:
             pickle.dump(data, f, pickle.HIGHEST_PROTOCOL)
-
         return path

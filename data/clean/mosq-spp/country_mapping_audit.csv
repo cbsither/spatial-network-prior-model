@@ -1,0 +1,222 @@
+source_column,n_records,rule,targets,used,note
+Afghanistan,26,exact,Afghanistan,True,
+Albania,18,exact,Albania,True,
+Algeria,44,exact,Algeria,True,
+Andaman Islands,4,contained,India,True,
+Andora,1,rename,Andorra,True,
+Angola,157,exact,Angola,True,
+Anguilla,8,territory,Anguilla,True,Previously merged into United Kingdom.
+Antigua and Barbuda,21,rename,Antigua and Barb.,True,Previously unmatched and silently dropped.
+"Antilles, Lesser (see also St. Kitts, St. Lucian, St. Vincent and the Grenadines)",12,split,Antigua and Barb.; Dominica; Grenada; Saint Lucia; St. Vin. and Gren.; St. Kitts and Nevis,True,"Independent Lesser Antillean states, as in the original protocol. Previously unmatched and silently dropped."
+Argentina,190,exact,Argentina,True,
+Armenia,11,exact,Armenia,True,
+Australia,249,exact,Australia,True,
+Austria,40,exact,Austria,True,
+Azerbaijan,11,exact,Azerbaijan,True,
+Bahamas,36,exact,Bahamas,True,
+Bahrain,6,exact,Bahrain,True,
+Bangladesh,109,exact,Bangladesh,True,
+Barbados,11,exact,Barbados,True,
+Belarus,29,exact,Belarus,True,
+Belgium,32,exact,Belgium,True,
+Belize,113,exact,Belize,True,
+Benin,110,exact,Benin,True,
+Bermuda,3,territory,Bermuda,True,Previously merged into United Kingdom.
+Bhutan,6,exact,Bhutan,True,
+Bolivia,176,exact,Bolivia,True,
+Borneo û Brunei,11,contained,Brunei,True,The header byte 0xFB (read as 'û' under latin-1) stands for a dash. Previously unmatched and silently dropped.
+"Borneo - Sabah & Sarawak, Malaysia (under construction)",3,contained,Malaysia,True,
+Borneo (island),5,split,Brunei; Malaysia; Indonesia,True,
+Bosnia and Herzegovina,21,rename,Bosnia and Herz.,True,Previously unmatched and silently dropped.
+Botswana,38,exact,Botswana,True,
+Brazil,487,exact,Brazil,True,
+British East Africa,1,split,Kenya; Uganda; Tanzania,True,
+British Indian Ocean Territory,2,territory,Br. Indian Ocean Ter.,True,"Previously assigned to Mauritius, about 2,000 km away."
+British West Africa,1,split,Nigeria; Ghana; Sierra Leone; Gambia,True,
+Bulgaria,47,exact,Bulgaria,True,
+Burkina Faso,141,exact,Burkina Faso,True,
+Burundi,14,exact,Burundi,True,
+Cambodia,175,exact,Cambodia,True,
+Cameroon,244,exact,Cameroon,True,
+Canada,77,exact,Canada,True,
+Cape Verde,3,rename,Cabo Verde,True,Previously unmatched and silently dropped.
+Cayman Islands,23,territory,Cayman Is.,True,Previously merged into United Kingdom.
+Central African Republic,122,rename,Central African Rep.,True,Previously unmatched and silently dropped.
+Chad,19,exact,Chad,True,
+Chile,15,exact,Chile,True,
+China,274,exact,China,True,
+Cocos (Keeling) Islands,1,territory,Indian Ocean Ter.,True,Natural Earth's Indian Ocean Territories unit (Cocos (Keeling) and Christmas Islands). Previously merged into Australia.
+Colombia,290,exact,Colombia,True,
+Comoros,44,exact,Comoros,True,
+Congo,124,exact,Congo,True,
+Cook Islands (Polynesia),7,territory,Cook Is.,True,Previously merged into New Zealand.
+Costa Rica,183,exact,Costa Rica,True,
+Croatia,49,exact,Croatia,True,
+Cuba,53,exact,Cuba,True,
+Curacao,3,rename,Curaçao,True,
+Cyprus,9,exact,Cyprus,True,
+Czech Republic,44,rename,Czechia,True,
+Democratic Republic of the Congo (Zaire),260,rename,Dem. Rep. Congo,True,
+Denmark,31,exact,Denmark,True,
+Djibouti,22,exact,Djibouti,True,
+Dominica,21,exact,Dominica,True,
+Dominican Republic,56,rename,Dominican Rep.,True,Previously unmatched and silently dropped.
+Ecuador,177,exact,Ecuador,True,
+Egypt,29,exact,Egypt,True,
+El Salvador,77,exact,El Salvador,True,
+Equatorial Guinea,24,rename,Eq. Guinea,True,Previously unmatched and silently dropped.
+Eritrea,16,exact,Eritrea,True,
+Estonia,30,exact,Estonia,True,
+Ethiopia,104,exact,Ethiopia,True,
+Fiji,29,exact,Fiji,True,
+Finland,39,exact,Finland,True,
+France,68,exact,France,True,
+French Guiana,235,overseas_department,French Guiana,True,Previously merged into France; split from France's multipolygon so its fauna is located in South America.
+French Polynesia,11,territory,Fr. Polynesia,True,Previously merged into France.
+Gabon,87,exact,Gabon,True,
+Gambia,49,exact,Gambia,True,
+Georgia,25,exact,Georgia,True,
+Germany,47,exact,Germany,True,
+Ghana,135,exact,Ghana,True,
+Greece,59,exact,Greece,True,
+Greenland,2,exact,Greenland,True,
+Grenada,25,exact,Grenada,True,
+Guadeloupe,25,overseas_department,Guadeloupe,True,Previously merged into France; split from France's multipolygon so its fauna is located in the Lesser Antilles.
+Guam,9,territory,Guam,True,Previously merged into United States of America.
+Guatemala,142,exact,Guatemala,True,
+Guinea,53,exact,Guinea,True,
+Guinea Bissau,13,rename,Guinea-Bissau,True,Previously unmatched and silently dropped.
+Guyana,108,exact,Guyana,True,
+Haiti,35,exact,Haiti,True,
+Honduras,106,exact,Honduras,True,
+Hong Kong,16,territory,Hong Kong,True,Previously merged into China.
+Hungary,43,exact,Hungary,True,
+Iceland,1,exact,Iceland,True,
+India,357,exact,India,True,
+Indonesia,454,exact,Indonesia,True,
+Iran,68,exact,Iran,True,
+Iraq,33,exact,Iraq,True,
+Ireland,21,exact,Ireland,True,
+Israel (and Gaza Strip & West Bank),40,primary,Israel,True,
+Italy,63,exact,Italy,True,
+Ivory Coast,193,rename,Côte d'Ivoire,True,
+Jamaica,64,exact,Jamaica,True,
+Japan,121,exact,Japan,True,
+Jordan,26,exact,Jordan,True,
+Kazakhstan,16,exact,Kazakhstan,True,
+Kenya,224,exact,Kenya,True,
+Kiribati,5,exact,Kiribati,True,
+"Korea, South",54,rename,South Korea,True,Previously unmatched and silently dropped.
+Kuwait,2,exact,Kuwait,True,
+Kyrgyzstan,8,exact,Kyrgyzstan,True,
+Laos,81,exact,Laos,True,
+Latvia,26,exact,Latvia,True,
+Lebanon,22,exact,Lebanon,True,
+Lesotho,7,exact,Lesotho,True,
+Liberia,141,exact,Liberia,True,
+Libya,12,exact,Libya,True,
+Lithuania,33,exact,Lithuania,True,
+Luxembourg,14,exact,Luxembourg,True,
+Macedonia,29,rename,North Macedonia,True,
+"Madagascar (includes Glorioso, Juan De Nova Is. and Mayotte)",248,primary,Madagascar,True,Previously unmatched and silently dropped.
+Malawi,45,exact,Malawi,True,
+Malaysia,437,exact,Malaysia,True,
+Maldives,14,exact,Maldives,True,
+Mali,68,exact,Mali,True,
+Malta,7,exact,Malta,True,
+Mariana Islands,23,territory,N. Mariana Is.,True,"Guam has its own column, so the remaining Mariana Islands are the Northern Mariana Islands (e.g. Aedes agrihanensis, from Agrihan). Previously unmatched and silently dropped."
+Marshall Islands,4,rename,Marshall Is.,True,Previously unmatched and silently dropped.
+Martinique,14,overseas_department,Martinique,True,Previously merged into France; split from France's multipolygon so its fauna is located in the Lesser Antilles.
+Mauritania,26,exact,Mauritania,True,
+Mauritius,18,exact,Mauritius,True,
+Mexico,228,exact,Mexico,True,
+"Micronesia, Federated States of",23,rename,Micronesia,True,Previously unmatched and silently dropped.
+Moldova,11,exact,Moldova,True,
+Mongolia,21,exact,Mongolia,True,
+Montserrat,17,territory,Montserrat,True,Previously merged into United Kingdom.
+Morocco,57,exact,Morocco,True,
+Mozambique,117,exact,Mozambique,True,
+Myanmar (Burma),98,rename,Myanmar,True,
+Namibia,39,exact,Namibia,True,
+Nauru,4,exact,Nauru,True,
+Nepal,164,exact,Nepal,True,
+Netherlands,28,exact,Netherlands,True,
+New Caledonia,23,territory,New Caledonia,True,Previously merged into France.
+New Guinea (Island) - Papua New Guinea,261,contained,Papua New Guinea,True,
+New Guinea (Island) - West Papua (Indonesia) (under construction),8,contained,Indonesia,True,
+New Zealand,16,exact,New Zealand,True,
+Nicaragua,110,exact,Nicaragua,True,
+Niger,27,exact,Niger,True,
+Nigeria,211,exact,Nigeria,True,
+Niue,2,territory,Niue,True,Previously merged into New Zealand.
+Norway,35,exact,Norway,True,
+Oman,12,exact,Oman,True,
+Pakistan,89,exact,Pakistan,True,
+Palau,17,exact,Palau,True,
+Panama,287,exact,Panama,True,
+Paraguay,78,exact,Paraguay,True,
+Peru,143,exact,Peru,True,
+Philippines,300,exact,Philippines,True,
+Poland,47,exact,Poland,True,
+"Polynesian Islands (Howland, Jarvis, Johnston Atol, Pitcairn, Wallis & Futuna)",4,split,U.S. Minor Outlying Is.; Pitcairn Is.; Wallis and Futuna Is.,True,"Assigned to the polygons that contain the named islands rather than to their sovereigns (USA, France, UK). Holds the only record of Aedes futunae. Previously unmatched and silently dropped."
+Portugal,42,exact,Portugal,True,
+Puerto Rico,42,territory,Puerto Rico,True,Previously merged into United States of America.
+Reunion,3,overseas_department,Réunion,True,Previously merged into France; split from France's multipolygon so its fauna is located in the Indian Ocean.
+Romania,54,exact,Romania,True,
+Russia,115,exact,Russia,True,
+Rwanda,21,exact,Rwanda,True,
+Saint Kitts and Nevis,9,rename,St. Kitts and Nevis,True,Previously unmatched and silently dropped.
+Saint Lucia,18,exact,Saint Lucia,True,
+Saint Vincent and the Grenadines,5,rename,St. Vin. and Gren.,True,Previously unmatched and silently dropped.
+"Samoa (Ind. State of Samoa, American Samoa, Western Samoa)",14,primary,Samoa,True,Previously unmatched and silently dropped.
+Sao Tome and Principe,29,rename,São Tomé and Principe,True,
+Saudi Arabia,31,exact,Saudi Arabia,True,
+Senegal,112,exact,Senegal,True,
+Seychelles,28,exact,Seychelles,True,
+Sierra Leone,99,exact,Sierra Leone,True,
+Singapore,105,exact,Singapore,True,
+Slovakia,50,exact,Slovakia,True,
+Slovenia,26,exact,Slovenia,True,
+Solomon Islands,111,rename,Solomon Is.,True,Previously unmatched and silently dropped.
+Somalia,31,exact,Somalia,True,
+South Africa,194,exact,South Africa,True,
+"South China Sea Islands (Paracel, Spratly, Tokelau)",1,exclude,,False,"Single record (Aedes polynesiensis), a Polynesian species that is attributable to Tokelau.  Tokelau has no polygon of its own: it lies inside New Zealand's multipolygon, whose representative point is on South Island.  The original assignment to China, Vietnam and the Philippines was biologically implausible.  The species keeps 8 other records."
+Spain,64,exact,Spain,True,
+Sri Lanka,141,exact,Sri Lanka,True,
+Sudan,149,exact,Sudan,True,
+Suriname,167,exact,Suriname,True,
+Swaziland,10,rename,eSwatini,True,Previously unmatched and silently dropped.
+Sweden,48,exact,Sweden,True,
+Switzerland,32,exact,Switzerland,True,
+Syria,31,exact,Syria,True,
+Taiwan,108,exact,Taiwan,True,
+Tajikistan,26,exact,Tajikistan,True,
+Tanzania,148,exact,Tanzania,True,
+Thailand,436,exact,Thailand,True,
+Timor,10,rename,Timor-Leste,True,"Interpreted as the country Timor-Leste, as in the original protocol."
+Togo,54,exact,Togo,True,
+Tonga,14,exact,Tonga,True,
+Trinidad and Tobago,135,exact,Trinidad and Tobago,True,
+Tunisia,27,exact,Tunisia,True,
+Turkey,49,exact,Turkey,True,
+Turkistan,1,split,Kazakhstan; Uzbekistan; Turkmenistan; Kyrgyzstan; Tajikistan,True,
+Turkmenistan,10,exact,Turkmenistan,True,
+Turks and Caicos Islands,1,territory,Turks and Caicos Is.,True,Previously merged into United Kingdom.
+Tuvalu,8,exact,Tuvalu,True,
+Uganda,222,exact,Uganda,True,
+Ukraine,51,exact,Ukraine,True,
+United Arab Emirates,3,exact,United Arab Emirates,True,
+"United Kingdom (includes Guernsey, Jersey, Isle of Man)",36,primary,United Kingdom,True,Previously unmatched and silently dropped. The model's 'United Kingdom' previously held only the Caribbean territories.
+"United States, Alaska (under construction)",32,contained,United States of America,True,Previously unmatched and silently dropped.
+"United States, contiguous lower 48",174,contained,United States of America,True,Previously unmatched and silently dropped.
+Uruguay,53,exact,Uruguay,True,
+Uzbekistan,12,exact,Uzbekistan,True,
+Vanuatu,26,exact,Vanuatu,True,
+Venezuela,257,exact,Venezuela,True,
+Vietnam,189,exact,Vietnam,True,
+Virgin Islands,23,territory,U.S. Virgin Is.,True,"Interpreted as the U.S. Virgin Islands, as in the original protocol. Previously merged into United States of America."
+Yemen,31,exact,Yemen,True,
+Yugoslavia (Serbia and Montenegro),48,split,Serbia; Montenegro,True,
+Zambia,76,exact,Zambia,True,
+Zimbabwe,106,exact,Zimbabwe,True,
+Unnamed: 221,0,ignored,,False,Empty column created by a trailing comma in the header.

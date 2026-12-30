@@ -1,18 +1,26 @@
-"""Jaccard similarity computation and GAM-based similarity prediction."""
+"""Jaccard similarity, distance-similarity GAMs, and similarity prediction."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Optional
 
 import numpy as np
 import pandas as pd
 
+#: Similarity models understood by :func:`predict_similarity`.
+SIMILARITY_MODELS = ("gam", "gam_network", "adjacency", "network", "observed")
+
+DEFAULT_SPLINE_CANDIDATES = tuple(range(5, 30))
+NETWORK_HOPS_SPLINES = 8
+
 
 @dataclass
 class ModelState:
-    """Bundles the seven pieces of state needed for prediction.
+    """Everything needed to compute similarities and priors.
 
-    Replaces the global variables used in the prediction notebook.
+    ``species_df`` is species (rows) x units (columns), binary, with columns
+    in the same order as ``country_names`` and the matrices.
     """
 
     species_df: pd.DataFrame
@@ -22,81 +30,156 @@ class ModelState:
     network_dist_matrix: np.ndarray
     jaccard_matrix: np.ndarray
     gam_model: object = field(repr=False)
+    network_gam_model: Optional[object] = field(default=None, repr=False)
+
+    @property
+    def presence(self) -> np.ndarray:
+        """Boolean species x units presence matrix."""
+        return self.species_df.to_numpy() > 0
 
 
-def jaccard_similarity_matrix(species_df: pd.DataFrame) -> np.ndarray:
-    """Pairwise Jaccard similarity between all countries.
+def jaccard_similarity_matrix(species) -> np.ndarray:
+    """Pairwise Jaccard similarity between units (columns).
 
-    Parameters
-    ----------
-    species_df : DataFrame
-        Species (rows) x countries (columns), presence > 0.
-
-    Returns
-    -------
-    numpy.ndarray
-        Symmetric n_countries x n_countries Jaccard matrix.
+    |A ∩ B| / |A ∪ B| for every pair of species sets, computed with exact
+    integer counts via matrix products.  Units without records get 0.
     """
-    n = species_df.shape[1]
-    matrix = np.zeros((n, n))
-    values = species_df.values  # shape (n_species, n_countries)
-
-    for i in range(n):
-        set_i = set(np.where(values[:, i] > 0)[0])
-        for j in range(i, n):
-            set_j = set(np.where(values[:, j] > 0)[0])
-            union = len(set_i | set_j)
-            jac = len(set_i & set_j) / union if union > 0 else 0.0
-            matrix[i, j] = jac
-            matrix[j, i] = jac
-
-    return matrix
+    p = (np.asarray(species) > 0).astype(np.float64)
+    inter = p.T @ p
+    n = np.diag(inter)
+    union = n[:, None] + n[None, :] - inter
+    return np.divide(inter, union, out=np.zeros_like(inter), where=union > 0)
 
 
-def predict_similarity(
-    country_idx: int,
-    state: ModelState,
-    model: str = "gam",
-) -> np.ndarray:
-    """Predict similarity between a query country and all others.
+def pair_index(n: int, active: Optional[np.ndarray] = None) -> tuple[np.ndarray, np.ndarray]:
+    """Upper-triangle pair indices, optionally restricted to *active* units."""
+    i, j = np.triu_indices(n, k=1)
+    if active is not None:
+        keep = active[i] & active[j]
+        i, j = i[keep], j[keep]
+    return i, j
 
-    Parameters
-    ----------
-    country_idx : int
-        Index of the query country.
-    state : ModelState
-        Fitted model state.
-    model : str
-        ``'gam'``, ``'adjacency'``, ``'network'``, or ``'observed'``.
+
+def network_features(geo_dist: np.ndarray, network_dist: np.ndarray) -> np.ndarray:
+    """Stack ``[distance_km, connected, hops_if_connected]`` along a final axis."""
+    connected = np.isfinite(network_dist)
+    hops = np.where(connected, network_dist, 0.0)
+    return np.stack([geo_dist, connected.astype(float), hops], axis=-1)
+
+
+def fit_distance_gam(geo_dist, jaccard, n_splines: int, active=None):
+    """LinearGAM of Jaccard similarity on great-circle distance.
+
+    The smoothing parameter is chosen by GCV over pygam's default grid.
+    Pairs involving inactive units (no records) are left out.
+    """
+    from pygam import LinearGAM, s
+
+    i, j = pair_index(geo_dist.shape[0], active)
+    X = geo_dist[i, j].reshape(-1, 1)
+    y = jaccard[i, j]
+    return LinearGAM(s(0, n_splines=n_splines)).gridsearch(X, y, progress=False)
+
+
+def fit_network_gam(geo_dist, network_dist, jaccard, n_splines: int, active=None,
+                    n_splines_hops: int = NETWORK_HOPS_SPLINES):
+    """LinearGAM with distance and border-network terms.
+
+    ``J ~ s(distance) + connected + s(hops, by=connected)``.  The hops smooth
+    applies only to pairs joined by a land path.
+    """
+    from pygam import LinearGAM, l, s
+
+    i, j = pair_index(geo_dist.shape[0], active)
+    X = network_features(geo_dist, network_dist)[i, j]
+    y = jaccard[i, j]
+    terms = s(0, n_splines=n_splines) + l(1) + s(2, by=1, n_splines=n_splines_hops)
+    return LinearGAM(terms).gridsearch(X, y, progress=False)
+
+
+def gam_r_squared(gam, X: np.ndarray, y: np.ndarray) -> float:
+    """R² of GAM predictions clipped to [0, 1]."""
+    pred = np.clip(gam.predict(X), 0, 1)
+    return float(1 - np.sum((y - pred) ** 2) / np.sum((y - y.mean()) ** 2))
+
+
+def gam_fit_stats(gam, X: np.ndarray, y: np.ndarray) -> dict:
+    """Fit statistics for a LinearGAM, computed consistently with OLS.
+
+    Returns ``edof``, ``lam``, ``GCV`` (from pygam), plus ``loglik``, ``AIC``
+    and ``AICc`` (Gaussian, MLE variance, ``edof + 1`` parameters; see
+    :func:`.qap.gaussian_information_criteria`), plus ``r_squared`` and the
+    min/max predictions before clipping.
+    """
+    from .qap import gaussian_information_criteria
+
+    pred = gam.predict(X)
+    ic = gaussian_information_criteria(y, pred, gam.statistics_["edof"] + 1)
+    return {
+        "edof": float(gam.statistics_["edof"]),
+        "lam": [float(v) for v in np.ravel(gam.lam)],
+        "GCV": float(gam.statistics_["GCV"]),
+        "loglik": ic["loglik"],
+        "AIC": ic["AIC"],
+        "AICc": ic["AICc"],
+        "r_squared": gam_r_squared(gam, X, y),
+        "pred_min": float(pred.min()),
+        "pred_max": float(pred.max()),
+    }
+
+
+def select_gam_splines(geo_dist, jaccard, candidates=DEFAULT_SPLINE_CANDIDATES, active=None):
+    """Fit a distance GAM for each candidate basis size and pick the minimum GCV.
 
     Returns
     -------
-    numpy.ndarray
-        Predicted similarity to every country (self-similarity = 1).
+    best : int
+        Basis size with the lowest GCV score.
+    table : DataFrame
+        One row per candidate: ``n_splines``, ``edof``, ``lam``, ``GCV``,
+        ``AIC``, ``AICc``, ``r_squared``.
+    """
+    i, j = pair_index(geo_dist.shape[0], active)
+    X = geo_dist[i, j].reshape(-1, 1)
+    y = jaccard[i, j]
+    rows = []
+    for k in candidates:
+        gam = fit_distance_gam(geo_dist, jaccard, n_splines=k, active=active)
+        st = gam_fit_stats(gam, X, y)
+        rows.append({"n_splines": k, "edof": st["edof"], "lam": st["lam"][0], "GCV": st["GCV"],
+                     "AIC": st["AIC"], "AICc": st["AICc"], "r_squared": st["r_squared"]})
+    table = pd.DataFrame(rows)
+    best = int(table.loc[table["GCV"].idxmin(), "n_splines"])
+    return best, table
+
+
+def similarity_matrix(state: ModelState, model: str = "gam") -> np.ndarray:
+    """Predicted similarity between every pair of units (diagonal = 1).
+
+    Row *q* gives the similarity of query unit *q* to every unit.
     """
     n = len(state.country_names)
-
     if model == "gam":
-        distances = state.geo_dist_matrix[country_idx, :].reshape(-1, 1)
-        similarities = state.gam_model.predict(distances)
-        similarities = np.clip(similarities, 0, 1)
-        similarities[country_idx] = 1.0
-
+        sims = state.gam_model.predict(state.geo_dist_matrix.reshape(-1, 1)).reshape(n, n)
+    elif model == "gam_network":
+        if state.network_gam_model is None:
+            raise ValueError("State has no network GAM; fit one with fit_network_gam().")
+        X = network_features(state.geo_dist_matrix, state.network_dist_matrix).reshape(-1, 3)
+        sims = state.network_gam_model.predict(X).reshape(n, n)
     elif model == "adjacency":
-        similarities = state.adj_matrix[country_idx, :].astype(float)
-        similarities[country_idx] = 1.0
-
+        sims = state.adj_matrix.astype(float)
     elif model == "network":
-        distances = state.network_dist_matrix[country_idx, :]
-        similarities = np.zeros(n)
-        connected = np.isfinite(distances)
-        similarities[connected] = 1.0 / (1.0 + distances[connected])
-        similarities[country_idx] = 1.0
-
+        d = state.network_dist_matrix
+        sims = np.where(np.isfinite(d), 1.0 / (1.0 + np.where(np.isfinite(d), d, 0.0)), 0.0)
     elif model == "observed":
-        similarities = state.jaccard_matrix[country_idx, :]
-
+        sims = state.jaccard_matrix.astype(float).copy()
     else:
-        raise ValueError(f"Unknown model: {model}")
+        raise ValueError(f"Unknown model {model!r}; expected one of {SIMILARITY_MODELS}")
+    sims = np.clip(sims, 0.0, 1.0)
+    np.fill_diagonal(sims, 1.0)
+    return sims
 
-    return similarities
+
+def predict_similarity(country_idx: int, state: ModelState, model: str = "gam") -> np.ndarray:
+    """Predicted similarity between one query unit and every unit (self = 1)."""
+    return similarity_matrix(state, model)[country_idx]

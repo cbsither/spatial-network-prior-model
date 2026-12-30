@@ -2,1813 +2,1848 @@
 <graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d4" for="node" attr.name="iso_a3" attr.type="string"/>
 <key id="d3" for="node" attr.name="region" attr.type="string"/>
 <key id="d2" for="node" attr.name="continent" attr.type="string"/>
-<key id="d1" for="node" attr.name="latitude" attr.type="double"/>
-<key id="d0" for="node" attr.name="longitude" attr.type="double"/>
+<key id="d1" for="node" attr.name="longitude" attr.type="double"/>
+<key id="d0" for="node" attr.name="latitude" attr.type="double"/>
 <graph edgedefault="undirected"><node id="Indonesia">
-  <data key="d0">117.2704333391668</data>
-  <data key="d1">-2.222961002517387</data>
+  <data key="d0">0.10490550300005452</data>
+  <data key="d1">113.32522975833626</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">IDN</data>
 </node>
 <node id="Malaysia">
-  <data key="d0">109.6988684421668</data>
-  <data key="d1">3.7923928509530205</data>
+  <data key="d0">3.937318929500073</data>
+  <data key="d1">114.6130303081427</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">MYS</data>
 </node>
 <node id="Chile">
-  <data key="d0">-71.36437476479367</data>
-  <data key="d1">-37.74360663523242</data>
+  <data key="d0">-35.71034107849994</data>
+  <data key="d1">-71.49639560656101</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">CHL</data>
 </node>
 <node id="Bolivia">
-  <data key="d0">-64.68475372880839</data>
-  <data key="d1">-16.7068768105592</data>
+  <data key="d0">-16.287841898999936</data>
+  <data key="d1">-64.2857951496387</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">BOL</data>
 </node>
 <node id="Peru">
-  <data key="d0">-74.37806457210715</data>
-  <data key="d1">-9.154388480752162</data>
+  <data key="d0">-9.18341753599993</data>
+  <data key="d1">-75.7676500549991</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">PER</data>
 </node>
 <node id="Argentina">
-  <data key="d0">-65.17307736953525</data>
-  <data key="d1">-35.37867944030587</data>
+  <data key="d0">-37.090499776499954</data>
+  <data key="d1">-63.96988168085082</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">ARG</data>
 </node>
 <node id="Dhekelia">
-  <data key="d0">33.79299688069703</data>
-  <data key="d1">35.01779631210754</data>
+  <data key="d0">35.02615773550008</data>
+  <data key="d1">33.75968872848138</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">-99</data>
 </node>
 <node id="Cyprus">
-  <data key="d0">32.989991697320605</data>
-  <data key="d1">34.91521704381189</data>
+  <data key="d0">34.904893296500035</data>
+  <data key="d1">32.97994680942456</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">CYP</data>
 </node>
 <node id="India">
-  <data key="d0">79.60712164529555</data>
-  <data key="d1">22.887985895067196</data>
+  <data key="d0">21.78674957900006</data>
+  <data key="d1">80.2265066120594</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">IND</data>
 </node>
 <node id="China">
-  <data key="d0">103.83259245836405</data>
-  <data key="d1">36.55927332971446</data>
+  <data key="d0">36.90367259350006</data>
+  <data key="d1">98.60391567500659</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">CHN</data>
 </node>
 <node id="Israel">
-  <data key="d0">34.99700919427985</data>
-  <data key="d1">31.44761212343349</data>
+  <data key="d0">31.44616440850004</data>
+  <data key="d1">34.66271931433034</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">ISR</data>
 </node>
 <node id="Palestine">
-  <data key="d0">35.20065025911275</data>
-  <data key="d1">31.91751322612234</data>
+  <data key="d0">31.941887053625308</data>
+  <data key="d1">35.275629309695475</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">PSE</data>
 </node>
 <node id="Lebanon">
-  <data key="d0">35.87983051612946</data>
-  <data key="d1">33.920093267470115</data>
+  <data key="d0">33.86919993100011</data>
+  <data key="d1">35.90693488661094</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">LBN</data>
 </node>
 <node id="Ethiopia">
-  <data key="d0">39.60055103486151</data>
-  <data key="d1">8.622951736470814</data>
+  <data key="d0">9.129095052000068</data>
+  <data key="d1">38.96906518513181</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">ETH</data>
 </node>
 <node id="S. Sudan">
-  <data key="d0">30.301119612240655</data>
-  <data key="d1">7.283530707685558</data>
+  <data key="d0">7.857841899000107</data>
+  <data key="d1">29.117792957310872</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">SSD</data>
 </node>
 <node id="Somalia">
-  <data key="d0">45.706144375313585</data>
-  <data key="d1">4.748836792329111</data>
+  <data key="d0">5.127952884000088</data>
+  <data key="d1">46.75712810601149</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">SOM</data>
 </node>
 <node id="Kenya">
-  <data key="d0">37.82243990624841</data>
-  <data key="d1">0.5507660771276834</data>
+  <data key="d0">0.15482371000009465</data>
+  <data key="d1">37.44792128384599</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">KEN</data>
 </node>
 <node id="Malawi">
-  <data key="d0">34.28990780344176</data>
-  <data key="d1">-13.21722586468616</data>
+  <data key="d0">-13.275364277999927</data>
+  <data key="d1">33.73626569800993</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">MWI</data>
 </node>
 <node id="Tanzania">
-  <data key="d0">34.81358642052762</data>
-  <data key="d1">-6.275097481093866</data>
+  <data key="d0">-6.354117733999942</data>
+  <data key="d1">34.20886378960233</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">TZA</data>
 </node>
 <node id="Syria">
-  <data key="d0">38.504564757846076</data>
-  <data key="d1">35.0230034604981</data>
+  <data key="d0">34.8081326325001</data>
+  <data key="d1">38.56182381124654</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">SYR</data>
 </node>
 <node id="Somaliland">
-  <data key="d0">46.25481907392482</data>
-  <data key="d1">9.731015816127845</data>
+  <data key="d0">9.740104268500083</data>
+  <data key="d1">46.08280623187001</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">-99</data>
 </node>
 <node id="France">
-  <data key="d0">-2.755221189920637</data>
-  <data key="d1">42.18010698062937</data>
+  <data key="d0">46.70584981650007</data>
+  <data key="d1">2.187589111263552</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">-99</data>
 </node>
 <node id="Suriname">
-  <data key="d0">-55.91107136077704</data>
-  <data key="d1">4.131244979145136</data>
+  <data key="d0">3.9260276290000604</data>
+  <data key="d1">-56.11870050032598</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">SUR</data>
 </node>
 <node id="Guyana">
-  <data key="d0">-58.98011465278884</data>
-  <data key="d1">4.793461869442656</data>
+  <data key="d0">4.8624950155000946</data>
+  <data key="d1">-58.956256135627406</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">GUY</data>
 </node>
 <node id="South Korea">
-  <data key="d0">127.8190939667025</data>
-  <data key="d1">36.3733535458461</data>
+  <data key="d0">36.460451240000054</data>
+  <data key="d1">128.01105070332005</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">KOR</data>
 </node>
 <node id="North Korea">
-  <data key="d0">127.1837777789662</data>
-  <data key="d1">40.15064274466065</data>
+  <data key="d0">40.34273866300006</data>
+  <data key="d1">126.74440281836073</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">PRK</data>
 </node>
 <node id="Morocco">
-  <data key="d0">-8.396435049672846</data>
-  <data key="d1">29.84169214305202</data>
+  <data key="d0">28.679754950000046</data>
+  <data key="d1">-9.90629658184228</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">MAR</data>
 </node>
 <node id="W. Sahara">
-  <data key="d0">-12.214961391852828</data>
-  <data key="d1">24.23256106085117</data>
+  <data key="d0">24.200255228500055</data>
+  <data key="d1">-12.592972810803229</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">ESH</data>
 </node>
 <node id="Costa Rica">
-  <data key="d0">-84.19352756494371</data>
-  <data key="d1">9.973436994052134</data>
+  <data key="d0">9.62101878450008</data>
+  <data key="d1">-83.63340003806532</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">CRI</data>
 </node>
 <node id="Nicaragua">
-  <data key="d0">-85.03341040750445</data>
-  <data key="d1">12.845494587159392</data>
+  <data key="d0">12.845729885000083</data>
+  <data key="d1">-85.55804296674714</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">NIC</data>
 </node>
 <node id="Congo">
-  <data key="d0">15.21833615591201</data>
-  <data key="d1">-0.8388799890817951</data>
+  <data key="d0">-0.6542225134998816</data>
+  <data key="d1">16.06791810785963</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">COG</data>
 </node>
 <node id="Dem. Rep. Congo">
-  <data key="d0">23.64511365423367</data>
-  <data key="d1">-2.8797998732309416</data>
+  <data key="d0">-4.0421294149998985</data>
+  <data key="d1">22.433579673677876</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">COD</data>
 </node>
 <node id="Bhutan">
-  <data key="d0">90.40668782822142</data>
-  <data key="d1">27.42150854205202</data>
+  <data key="d0">27.523971394248804</data>
+  <data key="d1">90.29573163660544</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">BTN</data>
 </node>
 <node id="Ukraine">
-  <data key="d0">31.25530614318159</data>
-  <data key="d1">49.160078290898085</data>
+  <data key="d0">48.7912606810001</data>
+  <data key="d1">31.061414922712466</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">UKR</data>
 </node>
 <node id="Belarus">
-  <data key="d0">28.03356657437337</data>
-  <data key="d1">53.53188043500037</data>
+  <data key="d0">53.69943654400008</data>
+  <data key="d1">28.018728501007523</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">BLR</data>
 </node>
 <node id="Namibia">
-  <data key="d0">17.21113319741009</data>
-  <data key="d1">-22.12924663866726</data>
+  <data key="d0">-22.957492771499915</data>
+  <data key="d1">17.233769414966503</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">NAM</data>
 </node>
 <node id="South Africa">
-  <data key="d0">25.087364435238094</data>
-  <data key="d1">-29.001032178253528</data>
+  <data key="d0">-28.474591572999913</data>
+  <data key="d1">26.12089165407147</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">ZAF</data>
 </node>
 <node id="St-Martin">
-  <data key="d0">-63.05507063109814</data>
-  <data key="d1">18.077620618727945</data>
+  <data key="d0">18.076727606500043</data>
+  <data key="d1">-63.05869987109074</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">MAF</data>
 </node>
 <node id="Sint Maarten">
-  <data key="d0">-63.070132700299546</data>
-  <data key="d1">18.040630483456788</data>
+  <data key="d0">18.039496161000073</data>
+  <data key="d1">-63.06954008400763</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">SXM</data>
 </node>
 <node id="Oman">
-  <data key="d0">56.092656546363955</data>
-  <data key="d1">20.601805654261398</data>
+  <data key="d0">20.81732819250007</data>
+  <data key="d1">56.9646495795195</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">OMN</data>
 </node>
 <node id="Uzbekistan">
-  <data key="d0">63.13990888950239</data>
-  <data key="d1">41.75603586936673</data>
+  <data key="d0">41.37142934200003</data>
+  <data key="d1">63.38958017939959</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">UZB</data>
 </node>
 <node id="Kazakhstan">
-  <data key="d0">67.29596442802783</data>
-  <data key="d1">48.16065176328386</data>
+  <data key="d0">48.010869039000056</data>
+  <data key="d1">66.32589922993681</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">KAZ</data>
 </node>
 <node id="Tajikistan">
-  <data key="d0">71.01583437354878</data>
-  <data key="d1">38.529885663905404</data>
+  <data key="d0">38.86113037150005</data>
+  <data key="d1">70.9280424859689</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">TJK</data>
 </node>
 <node id="Lithuania">
-  <data key="d0">23.88824901574169</data>
-  <data key="d1">55.3270236411821</data>
+  <data key="d0">55.172731628500046</data>
+  <data key="d1">24.146872869298555</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">LTU</data>
 </node>
 <node id="Brazil">
-  <data key="d0">-53.09248236961036</data>
-  <data key="d1">-10.780858826773859</data>
+  <data key="d0">-14.238862402999942</data>
+  <data key="d1">-49.72801131635676</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">BRA</data>
 </node>
 <node id="Uruguay">
-  <data key="d0">-56.017130243133465</data>
-  <data key="d1">-32.798251145401835</data>
+  <data key="d0">-32.52663217849994</data>
+  <data key="d1">-55.81865573863259</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">URY</data>
 </node>
 <node id="Mongolia">
-  <data key="d0">103.05628666206529</data>
-  <data key="d1">46.8258060660322</data>
+  <data key="d0">46.85869130500005</data>
+  <data key="d1">105.4084256652674</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">MNG</data>
 </node>
 <node id="Russia">
-  <data key="d0">96.6275884170118</data>
-  <data key="d1">61.96685289688479</data>
+  <data key="d0">59.46461281850006</data>
+  <data key="d1">88.3874712890128</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">RUS</data>
 </node>
 <node id="Czechia">
-  <data key="d0">15.314102910354318</data>
-  <data key="d1">49.73244816479755</data>
+  <data key="d0">49.800449728000046</data>
+  <data key="d1">15.512591981692708</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">CZE</data>
 </node>
 <node id="Germany">
-  <data key="d0">10.381493786068498</data>
-  <data key="d1">51.10636353238866</data>
+  <data key="d0">51.08512583450006</data>
+  <data key="d1">10.481226124629371</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">DEU</data>
 </node>
 <node id="Estonia">
-  <data key="d0">25.535793207468043</data>
-  <data key="d1">58.67101415039661</data>
+  <data key="d0">58.58848704650006</data>
+  <data key="d1">25.493169966336133</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">EST</data>
 </node>
 <node id="Latvia">
-  <data key="d0">24.908622427569235</data>
-  <data key="d1">56.851819479606235</data>
+  <data key="d0">56.86802866650007</data>
+  <data key="d1">24.383287890141787</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">LVA</data>
 </node>
 <node id="Norway">
-  <data key="d0">15.409599158479123</data>
-  <data key="d1">68.79427292175764</data>
+  <data key="d0">64.56244537950005</data>
+  <data key="d1">12.674646143934957</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">-99</data>
 </node>
 <node id="Sweden">
-  <data key="d0">16.75446644090174</data>
-  <data key="d1">62.77709986819211</data>
+  <data key="d0">62.194525458000044</data>
+  <data key="d1">14.905117514485955</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">SWE</data>
 </node>
 <node id="Finland">
-  <data key="d0">26.27079506853504</data>
-  <data key="d1">64.4953590688654</data>
+  <data key="d0">64.94389476100005</data>
+  <data key="d1">27.41572814067535</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">FIN</data>
 </node>
 <node id="Vietnam">
-  <data key="d0">106.30093523600311</data>
-  <data key="d1">16.64218260604241</data>
+  <data key="d0">15.962429103500057</data>
+  <data key="d1">107.85285441102994</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">VNM</data>
 </node>
 <node id="Cambodia">
-  <data key="d0">104.90280424756864</data>
-  <data key="d1">12.715562472813607</data>
+  <data key="d0">12.558769429500082</data>
+  <data key="d1">105.10262759628262</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">KHM</data>
 </node>
 <node id="Luxembourg">
-  <data key="d0">6.071763967273559</data>
-  <data key="d1">49.76682427581087</data>
+  <data key="d0">49.80703847300009</data>
+  <data key="d1">6.0651099967775846</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">LUX</data>
 </node>
 <node id="United Arab Emirates">
-  <data key="d0">54.300795594139196</data>
-  <data key="d1">23.905783061751944</data>
+  <data key="d0">24.352618310000047</data>
+  <data key="d1">55.13711463566297</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">ARE</data>
 </node>
 <node id="Belgium">
-  <data key="d0">4.639960507668175</data>
-  <data key="d1">50.63746163533433</data>
+  <data key="d0">50.49821075450008</data>
+  <data key="d1">4.842477667351959</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">BEL</data>
 </node>
 <node id="Georgia">
-  <data key="d0">43.50752633170685</data>
-  <data key="d1">42.16880077667826</data>
+  <data key="d0">42.286955366000065</data>
+  <data key="d1">43.63696267478848</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">GEO</data>
 </node>
 <node id="North Macedonia">
-  <data key="d0">21.683830410347362</data>
-  <data key="d1">41.59500492551307</data>
+  <data key="d0">41.60514892600008</data>
+  <data key="d1">21.73102113910222</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">MKD</data>
 </node>
 <node id="Albania">
-  <data key="d0">20.053819149433938</data>
-  <data key="d1">41.14248218860815</data>
+  <data key="d0">41.14563914300005</data>
+  <data key="d1">20.006494492517476</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">ALB</data>
 </node>
 <node id="Azerbaijan">
-  <data key="d0">47.54211129052379</data>
-  <data key="d1">40.28911896407594</data>
+  <data key="d0">40.137038476000065</data>
+  <data key="d1">47.72575533429071</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">AZE</data>
 </node>
 <node id="Kosovo">
-  <data key="d0">20.873742976739294</data>
-  <data key="d1">42.572883356033756</data>
+  <data key="d0">42.555530192500015</data>
+  <data key="d1">20.89630090797798</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">-99</data>
 </node>
 <node id="Turkey">
-  <data key="d0">35.167239386750786</data>
-  <data key="d1">39.06108059786125</data>
+  <data key="d0">38.96104675350006</data>
+  <data key="d1">35.478535707628204</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">TUR</data>
 </node>
 <node id="Spain">
-  <data key="d0">-3.65263701695228</data>
-  <data key="d1">40.22723370141914</data>
+  <data key="d0">39.899476626500025</data>
+  <data key="d1">-3.476525438180909</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">ESP</data>
 </node>
 <node id="Laos">
-  <data key="d0">103.73787193586227</data>
-  <data key="d1">18.50230162867195</data>
+  <data key="d0">18.205504862500035</data>
+  <data key="d1">104.68352242341693</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">LAO</data>
 </node>
 <node id="Kyrgyzstan">
-  <data key="d0">74.54166943737948</data>
-  <data key="d1">41.46191868515909</data>
+  <data key="d0">41.22466827400005</data>
+  <data key="d1">75.06974736111012</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">KGZ</data>
 </node>
 <node id="Armenia">
-  <data key="d0">44.93230121812848</data>
-  <data key="d1">40.28813415391144</data>
+  <data key="d0">40.078872579000034</data>
+  <data key="d1">44.83659190504394</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">ARM</data>
 </node>
 <node id="Denmark">
-  <data key="d0">10.051389702776865</data>
-  <data key="d1">55.96537745663802</data>
+  <data key="d0">56.27433909750005</data>
+  <data key="d1">9.260474062589893</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">DNK</data>
 </node>
 <node id="Libya">
-  <data key="d0">18.009605121039368</data>
-  <data key="d1">27.030277975756945</data>
+  <data key="d0">26.342579244000035</data>
+  <data key="d1">17.23161442025011</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">LBY</data>
 </node>
 <node id="Tunisia">
-  <data key="d0">9.554626245563437</data>
-  <data key="d1">34.11940522293034</data>
+  <data key="d0">33.79141398150004</data>
+  <data key="d1">8.862725378794753</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">TUN</data>
 </node>
 <node id="Romania">
-  <data key="d0">24.97294185520809</data>
-  <data key="d1">45.853464097817536</data>
+  <data key="d0">45.96169179300003</data>
+  <data key="d1">24.24782496175107</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">ROU</data>
 </node>
 <node id="Hungary">
-  <data key="d0">19.396759267358174</data>
-  <data key="d1">47.163243686593276</data>
+  <data key="d0">47.15798828150007</data>
+  <data key="d1">19.119192289394935</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">HUN</data>
 </node>
 <node id="Slovakia">
-  <data key="d0">19.480382971203444</data>
-  <data key="d1">48.70493530170968</data>
+  <data key="d0">48.67465281200006</data>
+  <data key="d1">19.64503936036953</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">SVK</data>
 </node>
 <node id="Poland">
-  <data key="d0">19.39432213976466</data>
-  <data key="d1">52.124771818873704</data>
+  <data key="d0">51.91991984050007</data>
+  <data key="d1">19.156272106756546</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">POL</data>
 </node>
 <node id="Ireland">
-  <data key="d0">-8.145044352542058</data>
-  <data key="d1">53.178221526759124</data>
+  <data key="d0">53.41606273000005</data>
+  <data key="d1">-7.958241972373972</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">IRL</data>
 </node>
 <node id="United Kingdom">
-  <data key="d0">-2.886951476274187</data>
-  <data key="d1">54.14704818882326</data>
+  <data key="d0">54.314093328500064</data>
+  <data key="d1">-1.9116522003551153</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">GBR</data>
 </node>
 <node id="Greece">
-  <data key="d0">22.974818925944053</data>
-  <data key="d1">39.05118118168592</data>
+  <data key="d0">39.070318914500064</data>
+  <data key="d1">21.95267610558723</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">GRC</data>
 </node>
 <node id="Zambia">
-  <data key="d0">27.7742123347968</data>
-  <data key="d1">-13.460110018365599</data>
+  <data key="d0">-13.125502624499951</data>
+  <data key="d1">25.415240122954742</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">ZMB</data>
 </node>
 <node id="Sierra Leone">
-  <data key="d0">-11.795015578320859</data>
-  <data key="d1">8.563085842860378</data>
+  <data key="d0">8.45963948850008</data>
+  <data key="d1">-11.890191469164126</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">SLE</data>
 </node>
 <node id="Guinea">
-  <data key="d0">-10.94306126600144</data>
-  <data key="d1">10.434649046539635</data>
+  <data key="d0">9.932263082500093</data>
+  <data key="d1">-9.675994339015546</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">GIN</data>
 </node>
 <node id="Liberia">
-  <data key="d0">-9.319863993262315</data>
-  <data key="d1">6.452232554621305</data>
+  <data key="d0">6.455679423500079</data>
+  <data key="d1">-9.685195635859714</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">LBR</data>
 </node>
 <node id="Central African Rep.">
-  <data key="d0">20.464809197122108</data>
-  <data key="d1">6.566321860159108</data>
+  <data key="d0">6.614791158000109</data>
+  <data key="d1">20.63311793054073</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">CAF</data>
 </node>
 <node id="Sudan">
-  <data key="d0">29.9354015675362</data>
-  <data key="d1">15.980242310859168</data>
+  <data key="d0">15.450595499500054</data>
+  <data key="d1">29.77731872509782</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">SDN</data>
 </node>
 <node id="Djibouti">
-  <data key="d0">42.566453652312454</data>
-  <data key="d1">11.750155875505786</data>
+  <data key="d0">11.819934594000067</data>
+  <data key="d1">42.496292089694684</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">DJI</data>
 </node>
 <node id="Eritrea">
-  <data key="d0">38.852944403392726</data>
-  <data key="d1">15.357513715436856</data>
+  <data key="d0">15.181809800500048</data>
+  <data key="d1">38.083834080325104</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">ERI</data>
 </node>
 <node id="Austria">
-  <data key="d0">14.13067286659042</data>
-  <data key="d1">47.58565692323963</data>
+  <data key="d0">47.69458343500007</data>
+  <data key="d1">14.763600225864185</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">AUT</data>
 </node>
 <node id="Iraq">
-  <data key="d0">43.74497702109537</data>
-  <data key="d1">33.039803777256886</data>
+  <data key="d0">33.221448771500064</data>
+  <data key="d1">42.49210705194626</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">IRQ</data>
 </node>
 <node id="Italy">
-  <data key="d0">12.071907092729294</data>
-  <data key="d1">42.786433996367975</data>
+  <data key="d0">42.49248678850006</data>
+  <data key="d1">12.692034589438354</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">ITA</data>
 </node>
 <node id="Switzerland">
-  <data key="d0">8.215353657454004</data>
-  <data key="d1">46.79895686977883</data>
+  <data key="d0">46.811949971500056</data>
+  <data key="d1">8.427000513045153</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">CHE</data>
 </node>
 <node id="Iran">
-  <data key="d0">54.276946744425004</data>
-  <data key="d1">32.570678173567586</data>
+  <data key="d0">32.421665548000064</data>
+  <data key="d1">54.07557963013381</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">IRN</data>
 </node>
 <node id="Netherlands">
-  <data key="d0">5.216814209198498</data>
-  <data key="d1">52.06979165435265</data>
+  <data key="d0">52.105632019500035</data>
+  <data key="d1">5.5164067455820485</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">NLD</data>
 </node>
 <node id="Liechtenstein">
-  <data key="d0">9.540900288636877</data>
-  <data key="d1">47.13820642945771</data>
+  <data key="d0">47.15735524550004</data>
+  <data key="d1">9.535102854074388</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">LIE</data>
 </node>
 <node id="Côte d'Ivoire">
-  <data key="d0">-5.569000185937268</data>
-  <data key="d1">7.627966516559824</data>
+  <data key="d0">7.519516296500086</data>
+  <data key="d1">-5.692673938906793</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">CIV</data>
 </node>
 <node id="Serbia">
-  <data key="d0">20.789252443775897</data>
-  <data key="d1">44.2221476173515</data>
+  <data key="d0">44.20567494700006</data>
+  <data key="d1">20.997240659009243</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">SRB</data>
 </node>
 <node id="Mali">
-  <data key="d0">-3.539079394800934</data>
-  <data key="d1">17.344162775603344</data>
+  <data key="d0">17.6056706750001</data>
+  <data key="d1">-0.7540599773650434</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">MLI</data>
 </node>
 <node id="Senegal">
-  <data key="d0">-14.471306027638754</data>
-  <data key="d1">14.367788578853146</data>
+  <data key="d0">14.48857829100006</data>
+  <data key="d1">-14.657244664139437</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">SEN</data>
 </node>
 <node id="Nigeria">
-  <data key="d0">8.091239276085947</data>
-  <data key="d1">9.595314826321523</data>
+  <data key="d0">9.07621714300005</data>
+  <data key="d1">7.932629166883327</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">NGA</data>
 </node>
 <node id="Benin">
-  <data key="d0">2.328740730882776</data>
-  <data key="d1">9.641216685182675</data>
+  <data key="d0">9.306791977000088</data>
+  <data key="d1">2.2810286684567584</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">BEN</data>
 </node>
 <node id="Angola">
-  <data key="d0">17.53698501236057</data>
-  <data key="d1">-12.292315690929815</data>
+  <data key="d0">-11.931491794999943</data>
+  <data key="d1">18.86364162779072</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">AGO</data>
 </node>
 <node id="Croatia">
-  <data key="d0">16.39572477734672</data>
-  <data key="d1">45.06750474696443</data>
+  <data key="d0">44.74512420950004</data>
+  <data key="d1">15.321580257748094</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">HRV</data>
 </node>
 <node id="Slovenia">
-  <data key="d0">14.808103978871658</data>
-  <data key="d1">46.11611906292123</data>
+  <data key="d0">46.15020741850006</data>
+  <data key="d1">14.615937513284802</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">SVN</data>
 </node>
 <node id="Qatar">
-  <data key="d0">51.18683129355732</data>
-  <data key="d1">25.31307459410549</data>
+  <data key="d0">25.363653876000086</data>
+  <data key="d1">51.137942225788606</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">QAT</data>
 </node>
 <node id="Saudi Arabia">
-  <data key="d0">44.5368636756876</data>
-  <data key="d1">24.12232706505492</data>
+  <data key="d0">24.24413656650006</data>
+  <data key="d1">44.662977330923255</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">SAU</data>
 </node>
 <node id="Botswana">
-  <data key="d0">23.798986732813958</data>
-  <data key="d1">-22.185772321029273</data>
+  <data key="d0">-22.345301614999933</data>
+  <data key="d1">24.47144057784943</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">BWA</data>
 </node>
 <node id="Zimbabwe">
-  <data key="d0">29.851884620576858</data>
-  <data key="d1">-19.002536710001976</data>
+  <data key="d0">-19.00762420649992</data>
+  <data key="d1">29.328271790517974</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">ZWE</data>
 </node>
 <node id="Pakistan">
-  <data key="d0">69.34134310574187</data>
-  <data key="d1">29.948496826472294</data>
+  <data key="d0">30.380058899000048</data>
+  <data key="d1">70.08668451867175</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">PAK</data>
 </node>
 <node id="Bulgaria">
-  <data key="d0">25.217512511716734</data>
-  <data key="d1">42.76852261435958</data>
+  <data key="d0">42.73222483350001</data>
+  <data key="d1">25.189682654828538</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">BGR</data>
 </node>
 <node id="Thailand">
-  <data key="d0">101.00333335534482</data>
-  <data key="d1">15.114399804213997</data>
+  <data key="d0">13.03238067950008</data>
+  <data key="d1">101.69302334735606</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">THA</data>
 </node>
 <node id="San Marino">
-  <data key="d0">12.442222558812462</data>
-  <data key="d1">43.9364661945967</data>
+  <data key="d0">43.934181740500065</data>
+  <data key="d1">12.43819486581894</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">SMR</data>
 </node>
 <node id="Haiti">
-  <data key="d0">-72.69087406294194</data>
-  <data key="d1">18.938371436631993</data>
+  <data key="d0">18.982046611000072</data>
+  <data key="d1">-72.28342338838975</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">HTI</data>
 </node>
 <node id="Dominican Rep.">
-  <data key="d0">-70.49658653845667</data>
-  <data key="d1">18.896365870018776</data>
+  <data key="d0">18.77654775300008</data>
+  <data key="d1">-70.12527861038691</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">DOM</data>
 </node>
 <node id="Chad">
-  <data key="d0">18.64625111400218</data>
-  <data key="d1">15.33307810506183</data>
+  <data key="d0">15.444342651500065</data>
+  <data key="d1">18.539819901056717</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">TCD</data>
 </node>
 <node id="Kuwait">
-  <data key="d0">47.594623568789736</data>
-  <data key="d1">29.340042154449243</data>
+  <data key="d0">29.314304746500056</data>
+  <data key="d1">47.41774213931983</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">KWT</data>
 </node>
 <node id="El Salvador">
-  <data key="d0">-88.87103252208958</data>
-  <data key="d1">13.735849549208535</data>
+  <data key="d0">13.806225586500119</data>
+  <data key="d1">-88.91182721845908</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">SLV</data>
 </node>
 <node id="Guatemala">
-  <data key="d0">-90.36015683588494</data>
-  <data key="d1">15.696016409029419</data>
+  <data key="d0">15.77389150600004</data>
+  <data key="d1">-90.2868304692596</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">GTM</data>
 </node>
 <node id="Timor-Leste">
-  <data key="d0">125.85107557065282</data>
-  <data key="d1">-8.82377873377562</data>
+  <data key="d0">-8.881076755999942</data>
+  <data key="d1">125.76397844261078</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">TLS</data>
 </node>
 <node id="Brunei">
-  <data key="d0">114.72724575216544</data>
-  <data key="d1">4.51650031265611</data>
+  <data key="d0">4.537941182500113</data>
+  <data key="d1">114.46843639661012</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">BRN</data>
 </node>
 <node id="Monaco">
-  <data key="d0">7.398974324828741</data>
-  <data key="d1">43.73984618741346</data>
+  <data key="d0">43.74160654441735</data>
+  <data key="d1">7.402929288656744</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">MCO</data>
 </node>
 <node id="Algeria">
-  <data key="d0">2.653091376797369</data>
-  <data key="d1">28.14888965733064</data>
+  <data key="d0">28.050989177000062</data>
+  <data key="d1">0.5875031639466028</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">DZA</data>
 </node>
 <node id="Mozambique">
-  <data key="d0">35.53810553248429</data>
-  <data key="d1">-17.27001002686331</data>
+  <data key="d0">-18.637465921999897</data>
+  <data key="d1">34.67106170272021</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">MOZ</data>
 </node>
 <node id="eSwatini">
-  <data key="d0">31.48002410300916</data>
-  <data key="d1">-26.56191434902775</data>
+  <data key="d0">-26.539567566499905</data>
+  <data key="d1">31.447852212760555</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">SWZ</data>
 </node>
 <node id="Burundi">
-  <data key="d0">29.87508269442289</data>
-  <data key="d1">-3.35742533641364</data>
+  <data key="d0">-3.3845868454999035</data>
+  <data key="d1">29.917829757667086</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">BDI</data>
 </node>
 <node id="Rwanda">
-  <data key="d0">29.919060704593246</data>
-  <data key="d1">-1.9927505278940791</data>
+  <data key="d0">-1.9473218784999204</data>
+  <data key="d1">29.98074693651025</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">RWA</data>
 </node>
 <node id="Myanmar">
-  <data key="d0">96.48928954076267</data>
-  <data key="d1">21.167669946541114</data>
+  <data key="d0">19.26183573400006</data>
+  <data key="d1">95.90827772555866</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">MMR</data>
 </node>
 <node id="Bangladesh">
-  <data key="d0">90.24199983947693</data>
-  <data key="d1">23.845677724414227</data>
+  <data key="d0">23.677716064500075</data>
+  <data key="d1">89.85933761798253</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">BGD</data>
 </node>
 <node id="Andorra">
-  <data key="d0">1.5607562410732498</data>
-  <data key="d1">42.54132652502616</data>
+  <data key="d0">42.536035258000055</data>
+  <data key="d1">1.5617361337659112</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">AND</data>
 </node>
 <node id="Afghanistan">
-  <data key="d0">66.00844768723816</data>
-  <data key="d1">33.83626707196046</data>
+  <data key="d0">33.93282653800006</data>
+  <data key="d1">65.17783584231378</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">AFG</data>
 </node>
 <node id="Montenegro">
-  <data key="d0">19.238500007219645</data>
-  <data key="d1">42.78581817779913</data>
+  <data key="d0">42.701410074500046</data>
+  <data key="d1">19.289448884507905</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">MNE</data>
 </node>
 <node id="Bosnia and Herz.">
-  <data key="d0">17.773408020339712</data>
-  <data key="d1">44.17173405647711</data>
+  <data key="d0">43.91899993900003</data>
+  <data key="d1">17.935681641172945</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">BIH</data>
 </node>
 <node id="Uganda">
-  <data key="d0">32.36703985272497</data>
-  <data key="d1">1.2756911925086094</data>
+  <data key="d0">1.3801679885000553</data>
+  <data key="d1">32.68410357683846</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">UGA</data>
 </node>
 <node id="USNB Guantanamo Bay">
-  <data key="d0">-75.15467340559012</data>
-  <data key="d1">19.92925360144393</data>
+  <data key="d0">19.93193397750008</data>
+  <data key="d1">-75.11476786862524</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">-99</data>
 </node>
 <node id="Cuba">
-  <data key="d0">-79.03521175659456</data>
-  <data key="d1">21.625298051297925</data>
+  <data key="d0">21.519761460500064</data>
+  <data key="d1">-77.95216345490337</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">CUB</data>
 </node>
 <node id="Honduras">
-  <data key="d0">-86.62522683328213</data>
-  <data key="d1">14.821009202358388</data>
+  <data key="d0">14.504658406500049</data>
+  <data key="d1">-87.2304544066036</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">HND</data>
 </node>
 <node id="Ecuador">
-  <data key="d0">-78.77228231120488</data>
-  <data key="d1">-1.4262414736102795</data>
+  <data key="d0">-1.7887190374999165</data>
+  <data key="d1">-78.28143049175695</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">ECU</data>
 </node>
 <node id="Colombia">
-  <data key="d0">-73.08384210425308</data>
-  <data key="d1">3.9094130488501677</data>
+  <data key="d0">4.11346893650007</data>
+  <data key="d1">-72.58618845025387</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">COL</data>
 </node>
 <node id="Paraguay">
-  <data key="d0">-58.39842280769376</data>
-  <data key="d1">-23.227518815638398</data>
+  <data key="d0">-23.438619893499904</data>
+  <data key="d1">-58.47196395355526</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">PRY</data>
 </node>
 <node id="Brazilian I.">
-  <data key="d0">-57.6230418019486</data>
-  <data key="d1">-30.187955163072438</data>
+  <data key="d0">-30.187049909442614</data>
+  <data key="d1">-57.62197403144241</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">-99</data>
 </node>
 <node id="Portugal">
-  <data key="d0">-8.590837589005913</data>
-  <data key="d1">39.587146863899235</data>
+  <data key="d0">39.56507707500006</data>
+  <data key="d1">-8.291572554048631</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">PRT</data>
 </node>
 <node id="Moldova">
-  <data key="d0">28.461397130424853</data>
-  <data key="d1">47.19510148899436</data>
+  <data key="d0">46.97301249250006</data>
+  <data key="d1">28.82301042277575</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">MDA</data>
 </node>
 <node id="Turkmenistan">
-  <data key="d0">59.37596073562035</data>
-  <data key="d1">39.1159339024487</data>
+  <data key="d0">38.96607086800006</data>
+  <data key="d1">59.015315961440116</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">TKM</data>
 </node>
 <node id="Jordan">
-  <data key="d0">36.77092318207467</data>
-  <data key="d1">31.245576138022635</data>
+  <data key="d0">31.269849549000057</data>
+  <data key="d1">36.29970486933047</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">JOR</data>
 </node>
 <node id="Nepal">
-  <data key="d0">83.91625337377782</data>
-  <data key="d1">28.24792222358453</data>
+  <data key="d0">28.376628215000096</data>
+  <data key="d1">83.10310653068723</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">NPL</data>
 </node>
 <node id="Lesotho">
-  <data key="d0">28.228622924994475</data>
-  <data key="d1">-29.579730444231824</data>
+  <data key="d0">-29.615297139499944</data>
+  <data key="d1">28.164362679073385</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">LSO</data>
 </node>
 <node id="Cameroon">
-  <data key="d0">12.736984165340337</data>
-  <data key="d1">5.693058205843001</data>
+  <data key="d0">7.37244517000007</data>
+  <data key="d1">13.610935592869085</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">CMR</data>
 </node>
 <node id="Gabon">
-  <data key="d0">11.789569256833332</data>
-  <data key="d1">-0.5916559168519153</data>
+  <data key="d0">-0.8151994769999362</data>
+  <data key="d1">11.733800096774832</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">GAB</data>
 </node>
 <node id="Niger">
-  <data key="d0">9.38603399667612</data>
-  <data key="d1">17.41846377101854</data>
+  <data key="d0">17.60355194100009</data>
+  <data key="d1">9.883110821183887</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">NER</data>
 </node>
 <node id="Burkina Faso">
-  <data key="d0">-1.7555276952566217</data>
-  <data key="d1">12.269553913794407</data>
+  <data key="d0">12.222614237500053</data>
+  <data key="d1">-1.210976298277318</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">BFA</data>
 </node>
 <node id="Togo">
-  <data key="d0">0.9622715996452053</data>
-  <data key="d1">8.526788206050865</data>
+  <data key="d0">8.63447408050012</data>
+  <data key="d1">1.0151236955528673</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">TGO</data>
 </node>
 <node id="Ghana">
-  <data key="d0">-1.216523831432959</data>
-  <data key="d1">7.953954723676246</data>
+  <data key="d0">7.951841329000096</data>
+  <data key="d1">-1.077205749669392</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">GHA</data>
 </node>
 <node id="Guinea-Bissau">
-  <data key="d0">-14.97751375416175</data>
-  <data key="d1">12.026921903332783</data>
+  <data key="d0">11.801784572500054</data>
+  <data key="d1">-14.35413482940563</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">GNB</data>
 </node>
 <node id="Gibraltar">
-  <data key="d0">-5.346700323709023</data>
-  <data key="d1">36.12946367036623</data>
+  <data key="d0">36.12683746950006</data>
+  <data key="d1">-5.346275913136466</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">GIB</data>
 </node>
 <node id="United States of America">
-  <data key="d0">-112.49616355550513</data>
-  <data key="d1">45.68811937151896</data>
+  <data key="d0">37.246364650500055</data>
+  <data key="d1">-99.6984278025896</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">USA</data>
 </node>
 <node id="Canada">
-  <data key="d0">-98.2937133921212</data>
-  <data key="d1">61.376351016442136</data>
+  <data key="d0">56.83692047750006</data>
+  <data key="d1">-110.43087557719753</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">CAN</data>
 </node>
 <node id="Mexico">
-  <data key="d0">-102.53030787352746</data>
-  <data key="d1">23.949171200328962</data>
+  <data key="d0">23.629266424000065</data>
+  <data key="d1">-102.25814951864535</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">MEX</data>
 </node>
 <node id="Belize">
-  <data key="d0">-88.69388853141717</data>
-  <data key="d1">17.208318691527936</data>
+  <data key="d0">17.19755687050005</data>
+  <data key="d1">-88.72441197535376</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">BLZ</data>
 </node>
 <node id="Panama">
-  <data key="d0">-80.12129495069988</data>
-  <data key="d1">8.51455696645501</data>
+  <data key="d0">8.417209170500058</data>
+  <data key="d1">-81.46730691536595</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">PAN</data>
 </node>
 <node id="Venezuela">
-  <data key="d0">-66.16884028606822</data>
-  <data key="d1">7.127731584838519</data>
+  <data key="d0">6.420629883000103</data>
+  <data key="d1">-65.41033057136809</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">VEN</data>
 </node>
 <node id="Papua New Guinea">
-  <data key="d0">145.23152362072176</data>
-  <data key="d1">-6.470120595703028</data>
+  <data key="d0">-6.639903666499926</data>
+  <data key="d1">144.36178692522117</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">PNG</data>
 </node>
 <node id="Egypt">
-  <data key="d0">29.86111079580237</data>
-  <data key="d1">26.492993084547354</data>
+  <data key="d0">26.824387925000053</data>
+  <data key="d1">29.464138424000097</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">EGY</data>
 </node>
 <node id="Yemen">
-  <data key="d0">47.590601952221526</data>
-  <data key="d1">15.905421293175241</data>
+  <data key="d0">15.802394924000083</data>
+  <data key="d1">47.485854502637956</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">YEM</data>
 </node>
 <node id="Mauritania">
-  <data key="d0">-10.343397920109226</data>
-  <data key="d1">20.256218201588606</data>
+  <data key="d0">21.011440334000042</data>
+  <data key="d1">-11.48264830117821</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">MRT</data>
 </node>
 <node id="Eq. Guinea">
-  <data key="d0">10.332885460483288</data>
-  <data key="d1">1.7069610400474575</data>
+  <data key="d0">1.6306013045000611</data>
+  <data key="d1">10.473700997270438</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">GNQ</data>
 </node>
 <node id="Gambia">
-  <data key="d0">-15.397582025689497</data>
-  <data key="d1">13.44972955855733</data>
+  <data key="d0">13.442775783500082</data>
+  <data key="d1">-14.340472268841513</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">GMB</data>
 </node>
 <node id="Hong Kong">
-  <data key="d0">114.13144688684177</data>
-  <data key="d1">22.38463689407647</data>
+  <data key="d0">22.411200262500074</data>
+  <data key="d1">114.05599750594664</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">HKG</data>
 </node>
 <node id="Vatican">
-  <data key="d0">12.453417729395621</data>
-  <data key="d1">41.903312469243915</data>
+  <data key="d0">41.90322763100001</data>
+  <data key="d1">12.453376649639557</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">VAT</data>
 </node>
 <node id="N. Cyprus">
-  <data key="d0">33.597794235150815</data>
-  <data key="d1">35.27642109577349</data>
+  <data key="d0">35.34591299050004</data>
+  <data key="d1">33.81511855621858</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">-99</data>
 </node>
 <node id="Cyprus U.N. Buffer Zone">
-  <data key="d0">33.25746991891116</data>
-  <data key="d1">35.101996656160864</data>
+  <data key="d0">35.089719747000046</data>
+  <data key="d1">32.92826148621717</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">-99</data>
 </node>
 <node id="Siachen Glacier">
-  <data key="d0">77.17995279874273</data>
-  <data key="d1">35.39108198127975</data>
+  <data key="d0">35.418186025250066</data>
+  <data key="d1">77.2712763806428</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">-99</data>
 </node>
 <node id="Baikonur">
-  <data key="d0">63.38389700313771</data>
-  <data key="d1">45.978330138225104</data>
+  <data key="d0">45.95724761950008</data>
+  <data key="d1">63.38387485750009</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">-99</data>
 </node>
 <node id="Akrotiri">
-  <data key="d0">32.93399486034772</data>
-  <data key="d1">34.631813284864926</data>
+  <data key="d0">34.63690745400009</data>
+  <data key="d1">32.9360675893484</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">-99</data>
 </node>
 <node id="Southern Patagonian Ice Field">
-  <data key="d0">-73.318833563849</data>
-  <data key="d1">-49.512342815833904</data>
+  <data key="d0">-49.51904347699997</data>
+  <data key="d1">-73.31497829538348</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">-99</data>
 </node>
 <node id="Bir Tawil">
-  <data key="d0">33.682028064483916</data>
-  <data key="d1">21.879869087699028</data>
+  <data key="d0">21.851796073191537</data>
+  <data key="d1">33.70111827448386</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">-99</data>
 </node>
 <node id="Antarctica">
-  <data key="d0">19.908399063937832</data>
-  <data key="d1">-80.50821937877421</data>
+  <data key="d0">-76.60564544049993</data>
+  <data key="d1">66.27535230790848</data>
   <data key="d2">Antarctica</data>
   <data key="d3">Antarctica</data>
   <data key="d4">ATA</data>
 </node>
 <node id="Australia">
-  <data key="d0">134.49111878779985</data>
-  <data key="d1">-25.73231053905584</data>
+  <data key="d0">-24.922906182999924</data>
+  <data key="d1">133.08112633550004</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">AUS</data>
 </node>
 <node id="Greenland">
-  <data key="d0">-41.345739366750266</data>
-  <data key="d1">74.73599062156052</data>
+  <data key="d0">71.81100088100004</data>
+  <data key="d1">-40.33342360593008</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">GRL</data>
 </node>
 <node id="Fiji">
-  <data key="d0">163.40786559316325</data>
-  <data key="d1">-17.44756195212767</data>
+  <data key="d0">-17.792006117999932</data>
+  <data key="d1">177.9857743717401</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">FJI</data>
 </node>
 <node id="New Zealand">
-  <data key="d0">171.47070444809418</data>
-  <data key="d1">-41.82936353891495</data>
+  <data key="d0">-43.595472914499936</data>
+  <data key="d1">171.2343512602775</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">NZL</data>
 </node>
 <node id="New Caledonia">
-  <data key="d0">165.70265474852312</data>
-  <data key="d1">-21.304340145282623</data>
+  <data key="d0">-21.233819268999923</data>
+  <data key="d1">165.24243222858826</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">NCL</data>
 </node>
 <node id="Madagascar">
-  <data key="d0">46.70599831334854</data>
-  <data key="d1">-19.373167530006715</data>
+  <data key="d0">-18.769016208999943</data>
+  <data key="d1">46.728566758426965</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">MDG</data>
 </node>
 <node id="Philippines">
-  <data key="d0">122.87468238473394</data>
-  <data key="d1">11.762749810031604</data>
+  <data key="d0">15.583889064500056</data>
+  <data key="d1">120.7328945924927</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">PHL</data>
 </node>
 <node id="Sri Lanka">
-  <data key="d0">80.70316271930008</data>
-  <data key="d1">7.6159146574060355</data>
+  <data key="d0">7.878892320000091</data>
+  <data key="d1">80.6673312903979</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">LKA</data>
 </node>
 <node id="Curaçao">
-  <data key="d0">-68.97130560700961</data>
-  <data key="d1">12.193821089163583</data>
+  <data key="d0">12.212062893000052</data>
+  <data key="d1">-69.03453338997173</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">CUW</data>
 </node>
 <node id="Aruba">
-  <data key="d0">-69.97420075028728</data>
-  <data key="d1">12.516935269076269</data>
+  <data key="d0">12.52704498950007</data>
+  <data key="d1">-69.98493643434237</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">ABW</data>
 </node>
 <node id="Bahamas">
-  <data key="d0">-76.55149291312819</data>
-  <data key="d1">24.223985405737352</data>
+  <data key="d0">24.742336330000057</data>
+  <data key="d1">-78.0393466444708</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">BHS</data>
 </node>
 <node id="Turks and Caicos Is.">
-  <data key="d0">-71.8733066017054</data>
-  <data key="d1">21.78004537632703</data>
+  <data key="d0">21.803778387500046</data>
+  <data key="d1">-71.75743699435418</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">TCA</data>
 </node>
 <node id="Taiwan">
-  <data key="d0">120.94987532976864</data>
-  <data key="d1">23.752985113410112</data>
+  <data key="d0">23.616649110000083</data>
+  <data key="d1">120.82791786090533</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">TWN</data>
 </node>
 <node id="Japan">
-  <data key="d0">137.97834760987635</data>
-  <data key="d1">37.5511773936148</data>
+  <data key="d0">37.49692518000006</data>
+  <data key="d1">139.83685513348442</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">JPN</data>
 </node>
 <node id="St. Pierre and Miquelon">
-  <data key="d0">-56.3078135424826</data>
-  <data key="d1">46.930457949750945</data>
+  <data key="d0">46.96257151900005</data>
+  <data key="d1">-56.3249642861163</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">SPM</data>
 </node>
 <node id="Iceland">
-  <data key="d0">-18.596445927816283</data>
-  <data key="d1">64.99831582047342</data>
+  <data key="d0">64.96470774950004</data>
+  <data key="d1">-18.46764827264562</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">ISL</data>
 </node>
 <node id="Pitcairn Is.">
-  <data key="d0">-128.47926706073306</data>
-  <data key="d1">-24.412769983988184</data>
+  <data key="d0">-24.368706963999927</data>
+  <data key="d1">-128.3168882759552</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">PCN</data>
 </node>
 <node id="Fr. Polynesia">
-  <data key="d0">-145.05204035835553</data>
-  <data key="d1">-15.188779595799312</data>
+  <data key="d0">-17.677992445999934</data>
+  <data key="d1">-149.46576944060058</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">PYF</data>
 </node>
 <node id="Fr. S. Antarctic Lands">
-  <data key="d0">68.99213404478071</data>
-  <data key="d1">-49.06515147072758</data>
+  <data key="d0">-49.188164971999925</data>
+  <data key="d1">70.2245114686581</data>
   <data key="d2">Seven seas (open ocean)</data>
   <data key="d3">Africa</data>
   <data key="d4">ATF</data>
 </node>
 <node id="Seychelles">
-  <data key="d0">52.06229190040479</data>
-  <data key="d1">-6.489990483710157</data>
+  <data key="d0">-4.6855763247988484</data>
+  <data key="d1">55.490841170822605</data>
   <data key="d2">Seven seas (open ocean)</data>
   <data key="d3">Africa</data>
   <data key="d4">SYC</data>
 </node>
 <node id="Kiribati">
-  <data key="d0">-51.525325360089504</data>
-  <data key="d1">0.6151857081365509</data>
+  <data key="d0">1.8705711935000409</data>
+  <data key="d1">-157.37789279275358</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">KIR</data>
 </node>
 <node id="Marshall Is.">
-  <data key="d0">170.0995278120792</data>
-  <data key="d1">7.114465335463242</data>
+  <data key="d0">7.122666733500068</data>
+  <data key="d1">171.09929405312334</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">MHL</data>
 </node>
 <node id="Trinidad and Tobago">
-  <data key="d0">-61.25844983927549</data>
-  <data key="d1">10.468829856764719</data>
+  <data key="d0">10.439988511000053</data>
+  <data key="d1">-61.25956020265515</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">TTO</data>
 </node>
 <node id="Grenada">
-  <data key="d0">-61.65668238326524</data>
-  <data key="d1">12.15337240431248</data>
+  <data key="d0">12.123317775500084</data>
+  <data key="d1">-61.677480845699094</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">GRD</data>
 </node>
 <node id="St. Vin. and Gren.">
-  <data key="d0">-61.20335326632456</data>
-  <data key="d1">13.216215919317463</data>
+  <data key="d0">13.263169663500065</data>
+  <data key="d1">-61.1970480760872</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">VCT</data>
 </node>
 <node id="Barbados">
-  <data key="d0">-59.56121774811805</data>
-  <data key="d1">13.18105382678023</data>
+  <data key="d0">13.193670966000042</data>
+  <data key="d1">-59.56615985926206</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">BRB</data>
 </node>
 <node id="Saint Lucia">
-  <data key="d0">-60.970316531144185</data>
-  <data key="d1">13.90267054680924</data>
+  <data key="d0">13.913153387500074</data>
+  <data key="d1">-60.97770079175078</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">LCA</data>
 </node>
 <node id="Dominica">
-  <data key="d0">-61.35691759205698</data>
-  <data key="d1">15.436440485357714</data>
+  <data key="d0">15.425340074000047</data>
+  <data key="d1">-61.345434712556894</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">DMA</data>
 </node>
 <node id="U.S. Minor Outlying Is.">
-  <data key="d0">-103.2789202902144</data>
-  <data key="d1">13.302974243669624</data>
+  <data key="d0">5.8803571635000935</data>
+  <data key="d1">-162.0710026892994</data>
   <data key="d2">North America</data>
   <data key="d3">Oceania</data>
   <data key="d4">UMI</data>
 </node>
 <node id="Montserrat">
-  <data key="d0">-62.1873987829564</data>
-  <data key="d1">16.737523565117023</data>
+  <data key="d0">16.752305405500067</data>
+  <data key="d1">-62.188130927251976</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">MSR</data>
 </node>
 <node id="Antigua and Barb.">
-  <data key="d0">-61.79218384033777</data>
-  <data key="d1">17.284096195258975</data>
+  <data key="d0">17.079169012500074</data>
+  <data key="d1">-61.78821511445005</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">ATG</data>
 </node>
 <node id="St. Kitts and Nevis">
-  <data key="d0">-62.69854544623185</data>
-  <data key="d1">17.271042252571828</data>
+  <data key="d0">17.317409572500083</data>
+  <data key="d1">-62.74947264704154</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">KNA</data>
 </node>
 <node id="U.S. Virgin Is.">
-  <data key="d0">-64.79765445027643</data>
-  <data key="d1">17.980545606337444</data>
+  <data key="d0">17.732977606000077</data>
+  <data key="d1">-64.75742161300087</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">VIR</data>
 </node>
 <node id="St-Barthélemy">
-  <data key="d0">-62.83261962488822</data>
-  <data key="d1">17.90558452184925</data>
+  <data key="d0">17.91044749550005</data>
+  <data key="d1">-62.829163060551835</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">BLM</data>
 </node>
 <node id="Puerto Rico">
-  <data key="d0">-66.46760029281998</data>
-  <data key="d1">18.223816465407822</data>
+  <data key="d0">18.221161724500064</data>
+  <data key="d1">-66.40148949362649</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">PRI</data>
 </node>
 <node id="Anguilla">
-  <data key="d0">-63.05914859010438</data>
-  <data key="d1">18.23014626931287</data>
+  <data key="d0">18.223903713000055</data>
+  <data key="d1">-63.04297045025042</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">AIA</data>
 </node>
 <node id="British Virgin Is.">
-  <data key="d0">-64.50286319380186</data>
-  <data key="d1">18.509884129186833</data>
+  <data key="d0">18.41846344600006</data>
+  <data key="d1">-64.64193284691947</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">VGB</data>
 </node>
 <node id="Jamaica">
-  <data key="d0">-77.31881046598318</data>
-  <data key="d1">18.155226388380452</data>
+  <data key="d0">18.119147039500064</data>
+  <data key="d1">-77.17582601888913</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">JAM</data>
 </node>
 <node id="Cayman Is.">
-  <data key="d0">-80.87702589066522</data>
-  <data key="d1">19.426331163818006</data>
+  <data key="d0">19.329474188000063</data>
+  <data key="d1">-81.18109224895916</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">CYM</data>
 </node>
 <node id="Bermuda">
-  <data key="d0">-64.76349138259152</data>
-  <data key="d1">32.310136578116776</data>
+  <data key="d0">32.31919878402023</data>
+  <data key="d1">-64.7280248205746</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">BMU</data>
 </node>
 <node id="Heard I. and McDonald Is.">
-  <data key="d0">73.5052101888993</data>
-  <data key="d1">-53.08881702579286</data>
+  <data key="d0">-53.082533461499935</data>
+  <data key="d1">73.52286911750389</data>
   <data key="d2">Seven seas (open ocean)</data>
   <data key="d3">Africa</data>
   <data key="d4">HMD</data>
 </node>
 <node id="Saint Helena">
-  <data key="d0">-10.138417837167893</data>
-  <data key="d1">-24.91135023628665</data>
+  <data key="d0">-15.954522393499929</data>
+  <data key="d1">-5.712853630177642</data>
   <data key="d2">Seven seas (open ocean)</data>
   <data key="d3">Africa</data>
   <data key="d4">SHN</data>
 </node>
 <node id="Mauritius">
-  <data key="d0">57.849700164766794</data>
-  <data key="d1">-20.185543869694726</data>
+  <data key="d0">-20.253635349499916</data>
+  <data key="d1">57.58300305380429</data>
   <data key="d2">Seven seas (open ocean)</data>
   <data key="d3">Africa</data>
   <data key="d4">MUS</data>
 </node>
 <node id="Comoros">
-  <data key="d0">43.680163186549855</data>
-  <data key="d1">-11.88421621148999</data>
+  <data key="d0">-11.648573500499936</data>
+  <data key="d1">43.31474343366946</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">COM</data>
 </node>
 <node id="São Tomé and Principe">
-  <data key="d0">6.7264428741937845</data>
-  <data key="d1">0.444260037724663</data>
+  <data key="d0">0.2155215515000748</data>
+  <data key="d1">6.601187028326013</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">STP</data>
 </node>
 <node id="Cabo Verde">
-  <data key="d0">-23.975655808018544</data>
-  <data key="d1">15.94515192693099</data>
+  <data key="d0">15.121222235000062</data>
+  <data key="d1">-23.64286319767851</data>
   <data key="d2">Africa</data>
   <data key="d3">Africa</data>
   <data key="d4">CPV</data>
 </node>
 <node id="Malta">
-  <data key="d0">14.403754031434133</data>
-  <data key="d1">35.921026987006606</data>
+  <data key="d0">35.895005601000065</data>
+  <data key="d1">14.438141309500068</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">MLT</data>
 </node>
 <node id="Jersey">
-  <data key="d0">-2.127430814463968</data>
-  <data key="d1">49.22106421105889</data>
+  <data key="d0">49.21832916900004</data>
+  <data key="d1">-2.122384300684492</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">JEY</data>
 </node>
 <node id="Guernsey">
-  <data key="d0">-2.5304800232910063</data>
-  <data key="d1">49.484372922866875</data>
+  <data key="d0">49.47284577050007</data>
+  <data key="d1">-2.5684653396292636</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">GGY</data>
 </node>
 <node id="Isle of Man">
-  <data key="d0">-4.533695083083717</data>
-  <data key="d1">54.229101900397424</data>
+  <data key="d0">54.23865387600006</data>
+  <data key="d1">-4.509970617310316</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">IMN</data>
 </node>
 <node id="Åland">
-  <data key="d0">20.055582821781428</data>
-  <data key="d1">60.186447251359944</data>
+  <data key="d0">60.228644110500056</data>
+  <data key="d1">19.93175268602444</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">ALA</data>
 </node>
 <node id="Faeroe Is.">
-  <data key="d0">-6.87055477616701</data>
-  <data key="d1">62.07402725445837</data>
+  <data key="d0">62.12494537950005</data>
+  <data key="d1">-6.984786020706732</data>
   <data key="d2">Europe</data>
   <data key="d3">Europe</data>
   <data key="d4">FRO</data>
 </node>
 <node id="Indian Ocean Ter.">
-  <data key="d0">104.61939744150969</data>
-  <data key="d1">-10.692174091830893</data>
+  <data key="d0">-10.496351820499939</data>
+  <data key="d1">105.64973539977214</data>
   <data key="d2">Asia</data>
   <data key="d3">Africa</data>
   <data key="d4">-99</data>
 </node>
 <node id="Br. Indian Ocean Ter.">
-  <data key="d0">72.29881482081545</data>
-  <data key="d1">-7.144331220255601</data>
+  <data key="d0">-7.355726820999934</data>
+  <data key="d1">72.43490458266483</data>
   <data key="d2">Seven seas (open ocean)</data>
   <data key="d3">Africa</data>
   <data key="d4">IOT</data>
 </node>
 <node id="Singapore">
-  <data key="d0">103.81346765801736</data>
-  <data key="d1">1.358921020243696</data>
+  <data key="d0">1.3645490580000512</data>
+  <data key="d1">103.83054143996654</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">SGP</data>
 </node>
 <node id="Norfolk Island">
-  <data key="d0">167.95516933251736</data>
-  <data key="d1">-29.03497510327645</data>
+  <data key="d0">-29.03948333099993</data>
+  <data key="d1">167.95694583886905</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">NFK</data>
 </node>
 <node id="Cook Is.">
-  <data key="d0">-158.79121360531147</data>
-  <data key="d1">-19.814508526851316</data>
+  <data key="d0">-21.221530857499943</data>
+  <data key="d1">-159.78679681618772</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">COK</data>
 </node>
 <node id="Tonga">
-  <data key="d0">-174.86851227248385</data>
-  <data key="d1">-20.066559736563335</data>
+  <data key="d0">-21.16607024499993</data>
+  <data key="d1">-175.28329156719738</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">TON</data>
 </node>
 <node id="Wallis and Futuna Is.">
-  <data key="d0">-177.05899602313923</data>
-  <data key="d1">-13.738101960846352</data>
+  <data key="d0">-13.281345310499944</data>
+  <data key="d1">-176.16063892128</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">WLF</data>
 </node>
 <node id="Samoa">
-  <data key="d0">-172.16124929903555</data>
-  <data key="d1">-13.754595654027641</data>
+  <data key="d0">-13.635389906999933</data>
+  <data key="d1">-172.43057104187722</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">WSM</data>
 </node>
 <node id="Solomon Is.">
-  <data key="d0">159.6380944628723</data>
-  <data key="d1">-8.909583205357334</data>
+  <data key="d0">-9.588718357499914</data>
+  <data key="d1">160.14815207501093</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">SLB</data>
 </node>
 <node id="Tuvalu">
-  <data key="d0">178.5203531625492</data>
-  <data key="d1">-7.759069095631684</data>
+  <data key="d0">-8.504082940499927</data>
+  <data key="d1">179.20557575621237</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">TUV</data>
 </node>
 <node id="Maldives">
-  <data key="d0">73.30227072154369</data>
-  <data key="d1">3.8277979287102446</data>
+  <data key="d0">4.199474744041979</data>
+  <data key="d1">73.53386351755016</data>
   <data key="d2">Seven seas (open ocean)</data>
   <data key="d3">Asia</data>
   <data key="d4">MDV</data>
 </node>
 <node id="Nauru">
-  <data key="d0">166.93313192931075</data>
-  <data key="d1">-0.5207828848285432</data>
+  <data key="d0">-0.5212541644999362</data>
+  <data key="d1">166.9325181520186</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">NRU</data>
 </node>
 <node id="Micronesia">
-  <data key="d0">155.2606335336874</data>
-  <data key="d1">6.967281078922653</data>
+  <data key="d0">6.885036525500055</data>
+  <data key="d1">158.2474631389338</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">FSM</data>
 </node>
 <node id="S. Geo. and the Is.">
-  <data key="d0">-35.88231661453771</data>
-  <data key="d1">-54.67921915300409</data>
+  <data key="d0">-54.429782810499944</data>
+  <data key="d1">-36.492154228721546</data>
   <data key="d2">Seven seas (open ocean)</data>
   <data key="d3">Americas</data>
   <data key="d4">SGS</data>
 </node>
 <node id="Falkland Is.">
-  <data key="d0">-59.37610280610834</data>
-  <data key="d1">-51.733307275972244</data>
+  <data key="d0">-51.794244073499925</data>
+  <data key="d1">-58.61388627007456</data>
   <data key="d2">South America</data>
   <data key="d3">Americas</data>
   <data key="d4">FLK</data>
 </node>
 <node id="Vanuatu">
-  <data key="d0">167.70084414094188</data>
-  <data key="d1">-16.20126791969478</data>
+  <data key="d0">-15.141534112499926</data>
+  <data key="d1">167.03549641968982</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">VUT</data>
 </node>
 <node id="Niue">
-  <data key="d0">-169.8693460421284</data>
-  <data key="d1">-19.048919755968992</data>
+  <data key="d0">-19.058038018999923</data>
+  <data key="d1">-169.86431404738164</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">NIU</data>
 </node>
 <node id="American Samoa">
-  <data key="d0">-170.39892092275625</data>
-  <data key="d1">-14.254943512405328</data>
+  <data key="d0">-14.311130466499947</data>
+  <data key="d1">-170.7534477187046</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">ASM</data>
 </node>
 <node id="Palau">
-  <data key="d0">134.34803333837135</data>
-  <data key="d1">7.197635973951983</data>
+  <data key="d0">7.544277248000043</data>
+  <data key="d1">134.58089156838236</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">PLW</data>
 </node>
 <node id="Guam">
-  <data key="d0">144.77193912022267</data>
-  <data key="d1">13.443793017343745</data>
+  <data key="d0">13.459621486500055</data>
+  <data key="d1">144.76055153291597</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">GUM</data>
 </node>
 <node id="N. Mariana Is.">
-  <data key="d0">145.5999550056948</data>
-  <data key="d1">16.250859762436196</data>
+  <data key="d0">15.186041571000061</data>
+  <data key="d1">145.73647432330336</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">MNP</data>
 </node>
 <node id="Bahrain">
-  <data key="d0">50.563495775517374</data>
-  <data key="d1">26.035519097566432</data>
+  <data key="d0">26.00208161000006</data>
+  <data key="d1">50.54478707919914</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">BHR</data>
 </node>
 <node id="Coral Sea Is.">
-  <data key="d0">154.3903643456667</data>
-  <data key="d1">-21.029283678666598</data>
+  <data key="d0">-21.029554945999934</data>
+  <data key="d1">154.39059492300004</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">-99</data>
 </node>
 <node id="Spratly Is.">
-  <data key="d0">114.92703993375537</data>
-  <data key="d1">10.54502031474007</data>
+  <data key="d0">10.728583075000046</data>
+  <data key="d1">115.82321086232072</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">-99</data>
 </node>
 <node id="Clipperton I.">
-  <data key="d0">-109.22126424250814</data>
-  <data key="d1">10.297389383681706</data>
+  <data key="d0">10.297410386500047</data>
+  <data key="d1">-109.22074512726093</data>
   <data key="d2">Seven seas (open ocean)</data>
   <data key="d3">Americas</data>
   <data key="d4">-99</data>
 </node>
 <node id="Macao">
-  <data key="d0">113.55019787171386</data>
-  <data key="d1">22.157784411664835</data>
+  <data key="d0">22.136175848500073</data>
+  <data key="d1">113.55943363587699</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">MAC</data>
 </node>
 <node id="Ashmore and Cartier Is.">
-  <data key="d0">123.58636778644266</data>
-  <data key="d1">-12.432577176848286</data>
+  <data key="d0">-12.432549737499897</data>
+  <data key="d1">123.58634696871113</data>
   <data key="d2">Oceania</data>
   <data key="d3">Oceania</data>
   <data key="d4">-99</data>
 </node>
 <node id="Bajo Nuevo Bank">
-  <data key="d0">-79.9878658593175</data>
-  <data key="d1">15.795009963377407</data>
+  <data key="d0">15.795579331500079</data>
+  <data key="d1">-79.98793841165693</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">-99</data>
 </node>
 <node id="Serranilla Bank">
-  <data key="d0">-78.63811872766658</data>
-  <data key="d1">15.864460896333414</data>
+  <data key="d0">15.865647691000078</data>
+  <data key="d1">-78.63778809417349</data>
   <data key="d2">North America</data>
   <data key="d3">Americas</data>
   <data key="d4">-99</data>
 </node>
 <node id="Scarborough Reef">
-  <data key="d0">117.75381196333339</data>
-  <data key="d1">15.152112822000067</data>
+  <data key="d0">15.153128220500065</data>
+  <data key="d1">117.75383076700004</data>
   <data key="d2">Asia</data>
   <data key="d3">Asia</data>
   <data key="d4">-99</data>
+</node>
+<node id="French Guiana">
+  <data key="d0">3.9260276290000604</data>
+  <data key="d1">-53.03655890716446</data>
+  <data key="d2">South America</data>
+  <data key="d3">Americas</data>
+  <data key="d4">GUF</data>
+</node>
+<node id="Guadeloupe">
+  <data key="d0">16.153713283500053</data>
+  <data key="d1">-61.66926105331454</data>
+  <data key="d2">North America</data>
+  <data key="d3">Americas</data>
+  <data key="d4">GLP</data>
+</node>
+<node id="Martinique">
+  <data key="d0">14.644334214500049</data>
+  <data key="d1">-61.01814913404887</data>
+  <data key="d2">North America</data>
+  <data key="d3">Americas</data>
+  <data key="d4">MTQ</data>
+</node>
+<node id="Réunion">
+  <data key="d0">-21.119073174999926</data>
+  <data key="d1">55.5442428910023</data>
+  <data key="d2">Seven seas (open ocean)</data>
+  <data key="d3">Africa</data>
+  <data key="d4">REU</data>
+</node>
+<node id="Mayotte">
+  <data key="d0">-12.821709893999952</data>
+  <data key="d1">45.144980129159336</data>
+  <data key="d2">Africa</data>
+  <data key="d3">Africa</data>
+  <data key="d4">MYT</data>
 </node>
 <edge source="Indonesia" target="Malaysia"/>
 <edge source="Indonesia" target="Timor-Leste"/>
@@ -1895,8 +1930,6 @@
 <edge source="Syria" target="Iraq"/>
 <edge source="Syria" target="Jordan"/>
 <edge source="Somaliland" target="Djibouti"/>
-<edge source="France" target="Suriname"/>
-<edge source="France" target="Brazil"/>
 <edge source="France" target="Germany"/>
 <edge source="France" target="Luxembourg"/>
 <edge source="France" target="Belgium"/>
@@ -1907,6 +1940,7 @@
 <edge source="France" target="Andorra"/>
 <edge source="Suriname" target="Guyana"/>
 <edge source="Suriname" target="Brazil"/>
+<edge source="Suriname" target="French Guiana"/>
 <edge source="Guyana" target="Brazil"/>
 <edge source="Guyana" target="Venezuela"/>
 <edge source="South Korea" target="North Korea"/>
@@ -1974,6 +2008,7 @@
 <edge source="Brazil" target="Paraguay"/>
 <edge source="Brazil" target="Brazilian I."/>
 <edge source="Brazil" target="Venezuela"/>
+<edge source="Brazil" target="French Guiana"/>
 <edge source="Uruguay" target="Brazilian I."/>
 <edge source="Mongolia" target="Russia"/>
 <edge source="Russia" target="Estonia"/>
