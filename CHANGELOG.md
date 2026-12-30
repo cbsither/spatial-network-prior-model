@@ -107,6 +107,7 @@ Unmatched columns were skipped without a warning. The notebook printed a hardcod
   - the untested claim about H3;
   - the date of the species data in the README (August 2016; the data are from May 2014, as METHODS states);
   - the size of the connectivity effect and the range of prior entropies in Results, the description of the AUC comparison species in Methods, and the x-axis labels of Supplementary Fig. S2.
+- Replaced the distance figures: Fig. 2 shows both fits with the observed spread, Fig. 3 compares pairs with and without a land connection, and Fig. 5 shows the prior for Kenya. The residuals and the number-of-borders plot are now Supplementary Figs. S3 and S4.
 
 ### Key results before and after
 
