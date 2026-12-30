@@ -30,6 +30,10 @@ Harmonisation fails loudly.  It raises if a column with records matches no
 rule, if a mapping key is absent from the table, or if a mapping target is not
 a valid unit.  Nothing is dropped silently.  The 2025 version of this mapping
 dropped 25 columns (~1,155 records) this way; see ``CHANGELOG.md``.
+
+The catalogue also lists ten *Anopheles* species twice, once under the subgenus
+name *Cellia* used as a genus.  Their records are merged under *Anopheles*; see
+:data:`SPECIES_SYNONYMS`.
 """
 
 from __future__ import annotations
@@ -214,6 +218,18 @@ COUNTRY_MAPPING: dict[str, list[str] | None] = {
     e.source: (list(e.targets) if e.targets else None) for e in MAPPING_ENTRIES
 }
 
+#: ``{duplicate catalogue name: accepted name}``.  *Cellia* is a subgenus of
+#: *Anopheles*, and the catalogue lists these ten species under both names.  Each
+#: pair corresponds to one valid species in the Mosquito Taxonomic Inventory
+#: (R. E. Harbach, valid species list of 23 December 2026).
+SPECIES_SYNONYMS: dict[str, str] = {
+    f"Cellia {epithet}": f"Anopheles {epithet}"
+    for epithet in (
+        "cinereus", "garnhami", "ludlowae", "novaguinensis", "rhodesiensis",
+        "rufipes", "sergentii", "tessellatus", "turkhudi", "wellcomei",
+    )
+}
+
 _UNNAMED = re.compile(r"^Unnamed: \d+$")
 
 
@@ -232,6 +248,22 @@ def load_raw_species_table(path: str | Path) -> pd.DataFrame:
         dupes = df.loc[df[SPECIES_COL].duplicated(), SPECIES_COL].tolist()
         raise ValueError(f"Duplicated species names: {dupes[:10]}")
     return df
+
+
+def merge_synonyms(presence: pd.DataFrame, synonyms: dict[str, str] = SPECIES_SYNONYMS) -> pd.DataFrame:
+    """Merge rows listed under a duplicate name into the accepted name.
+
+    A merged species is present wherever either name is recorded.  Row order is
+    kept.  A duplicate whose accepted name is not in the table is renamed.
+    """
+    names = presence.index.to_series().replace(synonyms)
+    if not names.duplicated().any():
+        return presence.set_axis(pd.Index(names.to_numpy(), name=presence.index.name), axis=0)
+    merged = presence.groupby(names.to_numpy(), sort=False).max()
+    # An accepted name keeps its own position, not that of its duplicate.
+    kept = presence.index[presence.index == names.to_numpy()].tolist()
+    order = kept + merged.index.difference(kept, sort=False).tolist()
+    return merged.loc[order].rename_axis(presence.index.name)
 
 
 def harmonize_species_table(
@@ -264,9 +296,10 @@ def harmonize_species_table(
     presence : DataFrame
         Species (rows) x units (columns), ``int8`` 0/1.  Only units with at
         least one record are kept; columns are sorted alphabetically.
+        Duplicate names are merged (:func:`merge_synonyms`).
     audit : DataFrame
-        One row per catalogue column: ``source_column``, ``n_records``,
-        ``rule``, ``targets``, ``note``.
+        One row per catalogue column: ``source_column``, ``n_records``
+        (before duplicate names are merged), ``rule``, ``targets``, ``note``.
 
     Raises
     ------
@@ -332,7 +365,7 @@ def harmonize_species_table(
         index=pd.Index(raw[SPECIES_COL].to_numpy(), name=SPECIES_COL),
     ).astype("int8")
     presence = presence.loc[:, presence.sum(axis=0) > 0]
-    presence = presence[sorted(presence.columns)]
+    presence = merge_synonyms(presence[sorted(presence.columns)])
     audit = pd.DataFrame(audit_rows)
     return presence, audit
 

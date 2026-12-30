@@ -58,7 +58,8 @@ Unmatched columns were skipped without a warning. The notebook printed a hardcod
 - **Rules kept from the original protocol.** Historical states and shared islands are still duplicated to every constituent unit (`split`; e.g. Yugoslavia → Serbia and Montenegro). Columns of the form "X (includes Y)" still go to X (`primary`). The original interpretations of "Timor" (Timor-Leste) and "Virgin Islands" (U.S.) are kept. Mapping targets were corrected to Natural Earth names.
 - **One explicit exclusion.** The "South China Sea Islands (Paracel, Spratly, Tokelau)" column holds a single record, *Aedes polynesiensis*. This is a Polynesian species, so the record is attributable to Tokelau. Tokelau has no polygon of its own; it lies inside New Zealand's multipolygon, whose point is on South Island. The original assignment to China, Vietnam and the Philippines was biologically implausible. The species keeps 8 other records.
 - **Presence/absence is binarised.** 166 cells hold values above 1 with no documented meaning. All analyses use presence/absence, so cells are binarised (>0 → 1). Merges use logical OR. Previously, merges used a bitwise OR on raw codes (e.g. 1 | 2 = 3), and the weighted-sum predictor multiplied by these codes.
-- **Result.** 3,604 species in 213 units (previously 173). 15,804 of 15,805 records are used (15,878 unit-level records after splits). No species is left without a record.
+- **Duplicate names merged.** Ten *Anopheles* species that the catalogue lists twice, once under the subgenus name *Cellia*, are merged. The dataset now has 3,594 species and 15,857 unit-level records.
+- **Result.** 3,594 species in 213 units (previously 173). 15,804 of 15,805 records are used (15,857 unit-level records after splits and the merge of duplicate names). No species is left without a record.
 
 ### 2. Geographic points and distances (`src/spatial_network_prior/network.py`, `notebooks/network-construction.ipynb`)
 
@@ -84,7 +85,7 @@ Unmatched columns were skipped without a warning. The notebook printed a hardcod
 
 - **Problem.** The prior was α_i = 1 + max-similarity_i. Every α lay in [1, 2], so no species was ever more than twice as probable as any other. In the v1 cache, 77% to 99.9% of each country's prior mass fell on species never recorded there. Entropy was at least 99.6% of the maximum. RESULTS reported it as "8.15 to 8.19 bits"; the values were nats, and ln(3604) = 8.19. The only "validation" checked that recorded species receive similarity 1, which holds by construction. `get_prior()["n_species_present"]` returned 3,366 for every country instead of the number of recorded species.
 - **New formulation.** p_c(s) = (1 − ε) · u_c(s) + ε · v_c(s). Here u_c is uniform over the country's checklist and v_c(s) ∝ λ + score_c(s)^γ covers the other species. α = A · p, with total concentration A equal to the number of species. A plain rescaling of the old formula would still put roughly half the mass off the checklist, because hundreds of nearby species each receive a sizeable share. The split is therefore made explicit.
-- **Held-out validation.** 10-fold cross-validation over the 15,878 presence records. The GAMs are refit in every fold, so no held-out record informs the model that scores it. λ and γ are estimated by maximising the held-out log score. AUC and recall@k measure ranking. Eight scoring methods are compared, including the original ARGMAX and weighted-sum approaches. The production method is chosen by the one-standard-error rule among the GAM-based methods; `SpatialPriorTrainer.fit_prior` applies the same rule. The selected method, the distance GAM with a weighted sum (λ = 2.0 × 10⁻⁴, γ = 2.10), makes held-out species 9.1 times more likely than a uniform guess (AUC 0.87). The original formulation achieved 1.18 times.
+- **Held-out validation.** 10-fold cross-validation over the 15,857 presence records. The GAMs are refit in every fold, so no held-out record informs the model that scores it. λ and γ are estimated by maximising the held-out log score. AUC and recall@k measure ranking. Eight scoring methods are compared, including the original ARGMAX and weighted-sum approaches. The production method is chosen by the one-standard-error rule among the GAM-based methods; `SpatialPriorTrainer.fit_prior` applies the same rule. The selected method, the distance GAM with a weighted sum (λ = 2.0 × 10⁻⁴, γ = 2.10), makes held-out species 9.1 times more likely than a uniform guess (AUC 0.87). The original formulation achieved 1.18 times.
 - **ε is an explicit assumption.** It defaults to 0.05 and can be set per query, because presence-only data cannot identify it.
 - **Cache v2** (`cache/v2`, replacing `cache/v1`). It is a long-format Parquet table (country, species, checklist flag, score, source country) plus `index.json` with the fitted parameters and the validation summary. `SpatialPriorLookup.get_prior()` assembles the prior at query time and accepts `epsilon` and `concentration`. `n_species_present` now counts the species recorded in the country.
 
@@ -94,6 +95,7 @@ Unmatched columns were skipped without a warning. The notebook printed a hardcod
 - New test suite in `test/spatial_network_prior/`, mirroring `src/`, with regression tests for each bug above. Run it with `python -m pytest test`.
 - `spatial-network-env.yaml` now pins the versions used and adds `pyarrow` and `pytest`. `pyproject.toml` requires `setuptools>=77` (needed for the SPDX `license` string), drops the unused `setuptools-scm`, and adds a `test` extra.
 - Package version 0.2.0. Removed the stray `src/spatial_network_prior/cache.py.tmp.*` file, an identical copy of `cache.py`.
+- Removed the empty `writing/proposal/PROPOSAL.md`, and stopped tracking `model_fitting.ipynb`, a scratch notebook that `.gitignore` already listed.
 
 ### 6. Writing
 
@@ -102,7 +104,9 @@ Unmatched columns were skipped without a warning. The notebook printed a hardcod
   - "USA (261 species)", a figure that appears in no output (the model had 54 species; it now has 175);
   - the spline-selection criterion;
   - a reference to a nonexistent Fig. 4;
-  - the untested claim about H3.
+  - the untested claim about H3;
+  - the date of the species data in the README (August 2016; the data are from May 2014, as METHODS states);
+  - the size of the connectivity effect and the range of prior entropies in Results, the description of the AUC comparison species in Methods, and the x-axis labels of Supplementary Fig. S2.
 
 ### Key results before and after
 
@@ -110,10 +114,10 @@ Unmatched columns were skipped without a warning. The notebook printed a hardcod
 |---|---:|---:|
 | Units / country pairs | 173 / 14,878 | 213 / 22,578 |
 | Species without any record | 238 | 0 |
-| H1: QAP r (adjacency) | 0.335 | 0.325 |
-| H2: linear R² / GAM R² | 0.252 / 0.528 | 0.230 / 0.509 |
+| H1: QAP r (adjacency) | 0.335 | 0.324 |
+| H2: linear R² / GAM R² | 0.252 / 0.528 | 0.232 / 0.509 |
 | GAM basis (selection) | 10 (AIC) | 8 (GCV) |
-| Model 3: connectivity r | 0.202 | 0.333 |
+| Model 3: connectivity r | 0.202 | 0.335 |
 | H3: ΔR² of network terms beyond distance | not tested | 0.037 (QAP p < 0.001) |
-| Prior: max / min probability ratio | 2.0 | 1,243 (Kenya); median 13,146 across countries |
+| Prior: max / min probability ratio | 2.0 | 1,231 (Kenya); median 13,150 across countries |
 | Prior: held-out likelihood ratio vs uniform | 1.18 | 9.1 |

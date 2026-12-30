@@ -10,3 +10,7 @@ __pycache__/
 build/
 dist/
 .eggs/
+
+# Private project notebook and Claude instructions (never committed)
+/notebook/
+/CLAUDE.local.md

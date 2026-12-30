@@ -4,9 +4,11 @@ import pytest
 
 from spatial_network_prior.harmonize import (
     MAPPING_ENTRIES,
+    SPECIES_SYNONYMS,
     MappingEntry,
     harmonize_species_table,
     load_raw_species_table,
+    merge_synonyms,
 )
 
 
@@ -113,3 +115,24 @@ def test_mapping_table_is_well_formed():
     sources = [e.source for e in MAPPING_ENTRIES]
     assert len(sources) == len(set(sources))
     assert not any(s.startswith('"') for s in sources), "keys must not carry literal quote characters"
+
+
+def test_duplicate_names_are_merged_into_the_accepted_name(raw_species, units):
+    presence, _ = harmonize_species_table(raw_species, units["NAME"].tolist())
+    assert presence.shape[0] == len(raw_species) - len(SPECIES_SYNONYMS)
+    assert presence.index.is_unique
+    assert not presence.index.str.startswith("Cellia ").any()
+    # Kenya is recorded only as Cellia sergentii, Egypt only as Anopheles sergentii.
+    assert presence.loc["Anopheles sergentii", ["Kenya", "Egypt"]].tolist() == [1, 1]
+
+
+def test_merge_synonyms_takes_the_union_and_keeps_order():
+    table = pd.DataFrame(
+        {"X": [1, 0, 0, 1], "Y": [0, 0, 1, 0]},
+        index=pd.Index(["Cellia a", "Culex b", "Anopheles a", "Cellia c"], name="Genus/Species"),
+    )
+    merged = merge_synonyms(table, {"Cellia a": "Anopheles a", "Cellia c": "Anopheles c"})
+    assert merged.index.tolist() == ["Culex b", "Anopheles a", "Anopheles c"]
+    assert merged.index.name == "Genus/Species"
+    assert merged.loc["Anopheles a"].tolist() == [1, 1]
+    assert merged.loc["Anopheles c"].tolist() == [1, 0]
